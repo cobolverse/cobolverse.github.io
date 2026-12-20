@@ -58,6 +58,7 @@
         <button class="key">Punch it</button>
       </form>
     </div>
+    <a class="onward" href="#ourobol" aria-label="Scroll down to the next world, Ourobol"><span>Scroll down</span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M3 3l9 8 9-8"/></svg></a>
   </section>
 
   <section id="ourobol" class="world">
