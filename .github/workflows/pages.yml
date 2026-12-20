@@ -48,6 +48,7 @@ jobs:
           test -f dist/vendor/cobgl/src/cobgl.js
           for w in NAVE SERPENT SEA PATIO FERRO CRUST LOOM DANDELION STREAM; do test -f dist/cob/$w.cob -a -f dist/key/$w.png; done
           grep -q '</svg>' dist/banner.svg
+          grep -q 'id="agreement"' dist/index.html && test -f dist/js/agreement.js   # the board; its numbers come from /crustsmith/agreement.json
 
       - uses: actions/upload-pages-artifact@v3
         with:
