@@ -39,6 +39,12 @@ for (const [i, a] of $$('#deck a').entries()) {
   a.innerHTML = `<svg viewBox="0 0 54 26" aria-hidden="true"><path d="M6 0H54V26H0V6Z"/>${holes.join('')}</svg><span>${a.textContent}</span>`;
 }
 
+/* ---------------------------------------------- the way on, then gone */
+// The first screen looks finished, so it says there is more below. Once you start, you know.
+const onward = $('.onward');
+const fade = () => { const o = clamp(1 - scrollY / (innerHeight * 0.25)); onward.style.opacity = o.toFixed(3); onward.style.visibility = o ? '' : 'hidden'; };
+addEventListener('scroll', fade, { passive: true }); fade();
+
 /* ------------------------------------------------------- where are we? */
 let tops = [], heights = [], vh = innerHeight, eased = scrollY;
 function survey() {
