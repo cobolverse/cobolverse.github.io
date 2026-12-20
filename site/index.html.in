@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="css/terminal.css">
 <script type="module" src="js/site.js"></script>
 <script src="js/terminal.js" defer></script>
+<script type="module" src="js/agreement.js"></script>
 </head>
 <body>
 <a class="skip" href="#rest">Skip to the list of projects</a>
@@ -196,6 +197,15 @@
  ourobol ───── compiles itself on GnuCOBOL and gcobol ────────┘            │
  couple-relay ──── built with gcobol ──────────────────────────────────────┘
 </pre>
+      </div>
+
+      <div id="agreement">
+        <h2>Do they agree?</h2>
+        <p>Every night <a href="https://github.com/cobolverse/crustsmith">crustsmith</a> writes a fresh batch of random COBOL programs and runs each one through GnuCOBOL, the answer key, and through every compiler here. cobolc compiles C, so it gets random C from <a href="https://embed.cs.utah.edu/csmith/">Csmith</a> and answers to gcc. When the outputs differ, the program is shrunk to a few lines and filed as an issue in that compiler’s repository, once.</p>
+        <div id="board" aria-live="polite">
+          <p class="quiet">The board loads tonight’s run from <a href="crustsmith/agreement.json">crustsmith/agreement.json</a>.</p>
+        </div>
+        <p class="quiet">“Wrong” means the program ran and printed something else. “Refused” means the compiler doesn’t support something in it yet, which for a compiler that is still growing is a gap, not a bug. gcobol’s differences go to GCC’s Bugzilla by hand.</p>
       </div>
 
       <div id="how">
