@@ -49,6 +49,8 @@ site/index.html.in ────────────────────�
 | `key/`, `img/` | GnuCOBOL's answer key, and the stills shown while a GPU is compiling (and to browsers without WebGL 2). |
 | `tools/fetch-stats.sh` | Stars, commits, last push, language, last CI run and whether Pages is on, per repository. |
 | `js/agreement.js` | The compiler agreement board ("Do they agree?"). It reads `/crustsmith/agreement.json`, which [crustsmith's nightly cross-tool run](https://github.com/cobolverse/crustsmith/blob/main/.github/workflows/cross-tool.yml) writes and crustsmith's Pages site serves on this same host. |
+| `data/topics.dat`, `tools/repo-metadata.sh` | Each repository's GitHub topics; the script gives every repository the deck's description, its page as homepage, and those topics (dry run unless `--apply`). |
+| `tools/social.py`, `img/social/` | Each repository's social preview: its world, its name and its card, punched in 029 code. |
 | `vendor/cobgl` | The compiler, as a submodule pinned to a commit, so the page only changes when the pin does. |
 
 ## How do we know it's right?
@@ -82,6 +84,9 @@ make serve                              # http://localhost:8000
 3. If it gets a world: a COBOL program in `cob/`, a `<section>` in `site/index.html.in`, a line in `WORLDS` in
    `js/site.js`, then its answer key and its still (below).
 4. Link it from the organisation README in `cobolverse/.github`.
+5. Its About box: a line in `data/topics.dat`, then `tools/repo-metadata.sh --apply <repo>`.
+   Its social preview: `python3 tools/social.py <repo>`, then upload `img/social/<repo>.jpg` under the
+   repository's Settings, "Social preview" (GitHub has no API for that one).
 
 ## Change a world
 
