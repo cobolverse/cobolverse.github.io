@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script type="module">
+import { Stage } from '../js/stage.js';
+const get = u => fetch(u).then(r => r.ok ? r.text() : Promise.reject(u + ' ' + r.status));
+window.render = async (world, w, h, values, opt = {}) => {
+  const list = ['VERTEX', 'SHRINK', 'BLUR', 'CHANGE', 'GRADE', 'NAVE', world, opt.next].filter(Boolean);
+  const sources = Object.fromEntries(await Promise.all(list.map(async n => [n, await get(`../cob/${n}.cob`)])));
+  const books = Object.fromEntries(await Promise.all(['FRAME', 'SPACE', 'OPTICS', 'PICTURE'].map(async n => [n, await get(`../cob/copy/${n}.cpy`)])));
+  const c = document.getElementById('c'); c.width = opt.outW ?? w; c.height = opt.outH ?? h;
+  const st = window.st ??= new Stage(c, { sources, books, title: opt.title ?? 'COBOLVERSE' });
+  if (world === 'LOOM') st.setDeck(sources.LOOM, 'LOOM');
+  const t0 = performance.now();
+  const r = st.build(world, sources[world]); if (opt.next) st.build(opt.next, sources[opt.next]);
+  while (!st.poll(r) && !r.failed) await new Promise(f => setTimeout(f, 20));
+  if (r.failed) return { error: r.failed };
+  if (opt.next) while (!st.has(opt.next)) await new Promise(f => setTimeout(f, 20));
+  const t1 = performance.now();
+  if (opt.raw) return { raw: [...st.develop(world, w, h, values)] };
+  if (!st.frame({ world, next: opt.next, amount: opt.amount ?? 0, w, h, values, look: opt.look })) return { error: 'no frame' };
+  const url = c.toDataURL('image/png');
+  return { url, compile: t1 - t0, draw: performance.now() - t1 };
+};
+window.ready = true;
+</script>

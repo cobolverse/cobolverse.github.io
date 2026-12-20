@@ -1,9 +1,12 @@
-// app.js: the 3270 on cobolverse.github.io. 80 columns, 24 rows and an operator
-// information area. It reads catalog.json, which src/cobolverse.cbl writes every night.
+// terminal.js: the 3270 on cobolverse.github.io, after the last world. 80 columns, 24 rows
+// and an operator information area. It reads catalog.json, which src/cobolverse.cbl writes
+// every night. It keeps to itself: no URL changes, and the keys only while you can see it.
 // Panels: LOGON (VTAM), MENU (ISPF), BROWSE (one project), JOBS (SDSF), HELP.
 (() => {
   "use strict";
-  const screen = document.getElementById("screen");
+  const screen = document.getElementById("tty");
+  let inView = false;      // is the terminal on screen? (it starts below the worlds)
+  let touched = false;     // has anyone typed or clicked in it?
   const COLS = 80;
   const LOGO = [
     "▄█▀▀▀▀ ▄█▀▀█▄ ██▀▀█▄ ▄█▀▀█▄ ██      ██  ██ ██▀▀▀▀ ██▀▀█▄ ▄█▀▀▀▀ ██▀▀▀▀",
@@ -115,9 +118,8 @@
       };
       input.addEventListener("input", () => { input.value = input.value.toUpperCase(); place(); });
       place();
-      if (!matchMedia("(pointer: coarse)").matches || panel !== "logon") {
-        input.focus({ preventScroll: true });
-      }
+      // Take the focus only from someone using the terminal, never from the rest of the page.
+      if (touched && !matchMedia("(pointer: coarse)").matches) input.focus({ preventScroll: true });
     }
     mark();
     if (cursorAt) cursorAt();
@@ -180,7 +182,7 @@
       [23, 2, "Type COBOLVERSE and press Enter, or just press Enter.", "W"],
     );
     paint(f);
-    if (!auto && !reduced) startAuto();
+    if (!auto && !reduced && inView) startAuto();
   }
 
   function menu() {
@@ -315,8 +317,8 @@
     const f = [[1, 2, "Tutorial", "W"], [2, 2, RULE, "B"]];
     lines.forEach(([t, c, col], i) => f.push([3 + i, col || 3, t, c]));
     f.push(
-      [21, 3, "The full flowchart is under the terminal: ", "G"],
-      [21, 45, "show it", "T", { go: () => document.getElementById("how").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }) }],
+      [21, 3, "The full flowchart is further down: ", "G"],
+      [21, 39, "show it", "T", { go: () => document.getElementById("map").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }) }],
       pfLine("F3=Exit   Enter=Back to the menu"),
     );
     paint(f);
@@ -342,16 +344,16 @@
     auto = -1;
   }
 
-  // ---- routing: #menu, #jobs, #help, #<repo> ------------------------------------
-  function go(where) {
+  // ---- routing: menu, jobs, help, <repo>. The page's own #anchors are the worlds,
+  // so the terminal keeps where it is to itself.
+  let where = "logon";
+  function go(w) {
     message = null;
-    if (location.hash.slice(1) !== where) {
-      history.pushState(null, "", where === "logon" ? location.pathname : "#" + where);
-    }
+    where = w;
     route();
   }
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = where;
     const p = cat.projects.find((q) => q.repo === h);
     sel = -1;
     if (p) top = cat.projects.indexOf(p); // so F3 goes back to the page it was on
@@ -361,7 +363,6 @@
     else if (h === "help") help();
     else logon();
   }
-  window.addEventListener("popstate", () => cat && route());
 
   // Enter: what the panel's input says, else the highlighted line, else the obvious.
   function submit() {
@@ -448,20 +449,22 @@
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const el = document.activeElement;
     const inside = screen.contains(el);
-    let name = FKEYS.has(e.key) ? e.key : null;
+    let name = FKEYS.has(e.key) && (inside || inView) ? e.key : null;
     if (!name && inside) {
       name = KEYS[e.key] || (e.key === "Enter" && !el.classList.contains("hot") ? "Enter" : null);
     }
-    if (!name) { if (inside) stopAuto(); return; }
+    if (!name) { if (inside) { stopAuto(); touched = true; } return; }
+    touched = true;
     e.preventDefault();
     key(name);
   });
   document.getElementById("pf").addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (b) key(b.dataset.key);
+    if (b) { touched = true; key(b.dataset.key); }
   });
   screen.addEventListener("pointerdown", (e) => {
     stopAuto();
+    touched = true;
     if (input && !e.target.closest(".hot")) setTimeout(() => input.focus({ preventScroll: true }), 0);
   });
 
@@ -472,8 +475,13 @@
       cat = c;
       let seen = false;
       try { seen = sessionStorage.getItem("cobolverse") === "on"; } catch (e) { /* private mode */ }
-      if (!location.hash && seen) history.replaceState(null, "", "#menu");
+      if (seen) where = "menu";
       route();
+      // The logon screen types for you once you scroll down to it.
+      new IntersectionObserver(([e]) => {
+        inView = e.isIntersecting;
+        if (inView && panel === "logon" && !auto && !reduced) startAuto();
+      }, { threshold: 0.5 }).observe(screen);
     })
     .catch(() => {
       screen.textContent = "";

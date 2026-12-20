@@ -1,0 +1,3 @@
+[submodule "vendor/cobgl"]
+	path = vendor/cobgl
+	url = https://github.com/cobolverse/cobgl

@@ -855,7 +855,7 @@ RENDER-DECK.
     PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-PCOUNT
         PERFORM SET-URLS
         PERFORM SET-RC
-        STRING '<li class="job" id="' FUNCTION TRIM(P-REPO(WS-I))
+        STRING '<li class="job" id="job-' FUNCTION TRIM(P-REPO(WS-I))
                '"><h3><a href="' FUNCTION TRIM(WS-URL) '">'
             DELIMITED BY SIZE INTO WS-LINE WITH POINTER WS-LP
         MOVE P-REPO(WS-I) TO WS-R

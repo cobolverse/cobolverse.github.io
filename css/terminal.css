@@ -1,0 +1,84 @@
+/* After the last world: the deck as tonight's job log, the 3270 and the flowchart.
+   Written for cobolverse.github.io; the rest of the page is css/site.css. */
+@font-face { font-family: i3270; src: url(../fonts/3270.woff2) format("woff2"); font-display: swap; }
+
+/* the name, in the cathedral's own type */
+h1 .mark { display: block; font: 400 clamp(3.6rem, 2rem + 4.6vw, 6.4rem)/.8 "Jacquard 24", Grenze, serif; letter-spacing: 0; margin: 0 0 .16em -.03em; }
+.totals { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; font: .92rem/1.3 "Plex Mono", monospace; letter-spacing: .02em; color: var(--stock); }
+
+/* the deck: one job per project */
+.jobs { list-style: none; padding: 0; margin: 2.4rem 0 0; counter-reset: job;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2.4rem 3rem; }
+.job { counter-increment: job; }
+.job h3 { margin: 0 0 .22em; font: 400 2.7rem/.9 "Jacquard 24", Grenze, serif; }
+.job h3 a { text-decoration-color: transparent; }
+.job h3 a::first-letter { text-transform: uppercase; }
+.job h3 a:hover { text-decoration-color: currentcolor; text-decoration-thickness: 2px; }
+.job .menu { font-weight: 600; margin-bottom: .2rem; }
+.job .desc { max-width: 25rem; }
+.job .meta { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-top: .55rem; font: .82rem/1.5 "Plex Mono", monospace; color: rgb(253 245 226 / .72); }
+.job .meta::before { content: "JOB" counter(job, decimal-leading-zero); color: var(--stock); }
+.job .meta a { color: var(--light); }
+.rc { font-weight: 400; padding: 0 .35em; border: 1px solid currentcolor; }
+.rc00 { color: #8fe3a0; } .rc08 { color: #ff8d7a; } .rc04, .rcFL { color: #f0d27a; }
+
+/* the 3270 */
+#logon {
+  --phosphor: #2ef56d; --blue: #5c9dff; --red: #ff4b4b; --pink: #ff7ad9; --turq: #3fe7e0; --yellow: #ffe95c; --white: #f4f7f2; --screen: #061008;
+  --mono: i3270, "Plex Mono", ui-monospace, Consolas, monospace;
+  /* 80 columns of a font whose advance is .54em, plus the bezel: 48.6 cells wide */
+  --cell: min(16px, calc((min(100vw, 62rem) - 2 * var(--edge) - 2px) / 48.6));
+}
+.desk { margin-top: 2.2rem; display: flex; flex-direction: column; align-items: flex-start; }
+.tube { filter: drop-shadow(0 30px 60px rgb(0 0 0 / .7)); }
+.bezel { padding: calc(var(--cell) * 1.6) calc(var(--cell) * 1.6) calc(var(--cell) * .7); border-radius: calc(var(--cell) * 2.2);
+  background: linear-gradient(#3b3f45, #2a2d32 8%, #16181b); border: 1.5px solid #4a4f57; }
+.glass { position: relative; overflow: hidden; border-radius: calc(var(--cell) * 1.4); padding: calc(var(--cell) * 1.1);
+  background: radial-gradient(ellipse at 50% 45%, #0a1d10 0, var(--screen) 70%);
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / .6), inset 0 0 60px rgb(0 0 0 / .9); }
+.tty { position: relative; font: var(--cell)/1.25 var(--mono); width: 80ch; height: calc(25 * 1.25em + .4em);
+  color: var(--phosphor); text-shadow: 0 0 .35em currentColor; white-space: pre; }
+.tty .row { position: absolute; left: 0; height: 1.25em; width: 80ch; }
+.tty .row.oia { border-top: 1px solid rgb(92 157 255 / .55); padding-top: .15em; }
+.tty span, .tty a, .tty button { position: absolute; top: 0; }
+.tty .fallback { margin: 0; color: var(--phosphor); font: inherit; }
+.tty .G { color: var(--phosphor); } .tty .B { color: var(--blue); } .tty .R { color: var(--red); }
+.tty .P { color: var(--pink); } .tty .T { color: var(--turq); } .tty .Y { color: var(--yellow); } .tty .W { color: var(--white); }
+.tty .hot { cursor: pointer; color: inherit; text-decoration: none; background: none; border: 0; padding: 0; font: inherit; line-height: inherit; text-shadow: inherit; }
+.tty .hot:hover, .tty .hot:focus-visible, .tty .sel { background: var(--phosphor); color: var(--screen); text-shadow: none; outline: none; }
+.tty input { position: absolute; top: 0; height: 1.2em; padding: 0; margin: 0; font: inherit; color: var(--turq); text-shadow: inherit;
+  caret-color: transparent; background: transparent; border: 0; border-bottom: 1px solid rgb(63 231 224 / .5); outline: none; text-transform: uppercase; }
+.tty .cursor { position: absolute; width: 1ch; height: 1.1em; top: .05em; background: var(--phosphor); box-shadow: 0 0 .4em var(--phosphor);
+  animation: blink 1.06s steps(1) infinite; pointer-events: none; }
+@keyframes blink { 50% { opacity: 0; } }
+.scan { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(transparent 0, rgb(46 245 109 / .05) 50%, transparent 100%) 0 -120px / 100% 120px no-repeat,
+    repeating-linear-gradient(rgb(0 0 0 / .28) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / .65) 100%),
+    linear-gradient(135deg, rgb(255 255 255 / .07), transparent 35%);
+  animation: roll 7s linear infinite; }
+@keyframes roll { to { background-position: 0 calc(100% + 120px), 0 0, 0 0, 0 0; } }
+.plate { display: flex; justify-content: space-between; align-items: center; gap: 1em; margin-top: calc(var(--cell) * .55);
+  font: calc(var(--cell) * .68)/1.2 var(--mono); letter-spacing: .18em; color: #8b929b; }
+.led { flex: none; width: .8em; height: .8em; border-radius: 50%; background: var(--phosphor); box-shadow: 0 0 0 .35em rgb(46 245 109 / .18);
+  animation: led 2.4s ease-in-out infinite; }
+@keyframes led { 50% { opacity: .55; } }
+.pf { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.pf button { font: .9rem/1.2 var(--mono); letter-spacing: .05em; cursor: pointer; color: #d9dde2; background: linear-gradient(#3a3f46, #23272c);
+  border: 1px solid #555c66; border-bottom-width: 3px; border-radius: 5px; padding: .4rem .75rem; }
+.pf button:active { transform: translateY(2px); border-bottom-width: 1px; }
+.pf .enter { color: var(--screen); background: linear-gradient(#5cf58d, #22b851); border-color: #1a7f37; }
+
+/* the flowchart */
+.chart { margin: 2rem 0 0; padding: 1.2rem 1.4rem; overflow-x: auto; font: clamp(.56rem, .2rem + .95vw, .86rem)/1.4 "Plex Mono", monospace;
+  color: var(--stock-lit); background: rgb(10 7 16 / .55); border: 1px solid rgb(236 219 169 / .28); }
+
+footer .stop { margin-top: 2rem; }
+footer .stop code { font-size: 1.1rem; color: var(--stock); }
+
+@media (prefers-reduced-motion: reduce) { .tty .cursor, .scan, .led { animation: none; } }
+@media (max-width: 720px) { .jobs { gap: 2rem; } .job h3 { font-size: 2.4rem; } }
+
+/* "Cobolverse" is longer than the first card is wide: let its label run right, onto the page */
+#deck a:first-child span { right: auto; left: 0; }
