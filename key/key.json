@@ -1,0 +1,33 @@
+{
+ "CRUST": {
+  "cpuSeconds": 26
+ },
+ "SERPENT": {
+  "cpuSeconds": 84
+ },
+ "STREAM": {
+  "cpuSeconds": 778
+ },
+ "NAVE": {
+  "cpuSeconds": 384,
+  "scroll": 0.0
+ },
+ "FERRO": {
+  "cpuSeconds": 392
+ },
+ "SEA": {
+  "cpuSeconds": 372
+ },
+ "LOOM": {
+  "cpuSeconds": 46,
+  "scroll": 0.0
+ },
+ "PATIO": {
+  "cpuSeconds": 56,
+  "scroll": 0.0
+ },
+ "DANDELION": {
+  "cpuSeconds": 474,
+  "scroll": 0.5
+ }
+}

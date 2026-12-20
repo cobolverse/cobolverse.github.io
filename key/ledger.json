@@ -1,0 +1,156 @@
+{
+"program": "LEDGER",
+"watch": "WS-TOTAL",
+"steps": [
+[
+19,
+"MOVE 1042 TO WS-ID",
+"0.00"
+],
+[
+20,
+"MOVE \"ACME\" TO WS-NAME",
+"0.00"
+],
+[
+21,
+"MOVE 120.50 TO WS-AMT(1)",
+"0.00"
+],
+[
+22,
+"MOVE 75.25 TO WS-AMT(2)",
+"0.00"
+],
+[
+23,
+"MOVE 310.00 TO WS-AMT(3)",
+"0.00"
+],
+[
+24,
+"MOVE -40.75 TO WS-AMT(4)",
+"0.00"
+],
+[
+25,
+"MOVE 99.99 TO WS-AMT(5)",
+"0.00"
+],
+[
+26,
+"PERFORM ADD-ALL",
+"0.00"
+],
+[
+33,
+"PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+"0.00"
+],
+[
+34,
+"ADD WS-AMT(WS-I) TO WS-TOTAL",
+"0.00"
+],
+[
+33,
+"PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+"120.50"
+],
+[
+34,
+"ADD WS-AMT(WS-I) TO WS-TOTAL",
+"120.50"
+],
+[
+33,
+"PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+"195.75"
+],
+[
+34,
+"ADD WS-AMT(WS-I) TO WS-TOTAL",
+"195.75"
+],
+[
+33,
+"PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+"505.75"
+],
+[
+34,
+"ADD WS-AMT(WS-I) TO WS-TOTAL",
+"505.75"
+],
+[
+33,
+"PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+"465.00"
+],
+[
+34,
+"ADD WS-AMT(WS-I) TO WS-TOTAL",
+"465.00"
+],
+[
+33,
+"PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+"564.99"
+],
+[
+null,
+"end of ADD-ALL",
+"564.99"
+],
+[
+27,
+"PERFORM APPLY-FEES",
+"564.99"
+],
+[
+37,
+"IF WS-TOTAL > 500",
+"564.99"
+],
+[
+38,
+"PERFORM LARGE-ACCOUNT-FEE",
+"564.99"
+],
+[
+41,
+"SUBTRACT 25 FROM WS-TOTAL",
+"564.99"
+],
+[
+null,
+"end of LARGE-ACCOUNT-FEE",
+"539.99"
+],
+[
+null,
+"end of APPLY-FEES",
+"539.99"
+],
+[
+28,
+"MOVE WS-TOTAL TO WS-BAL",
+"539.99"
+],
+[
+29,
+"DISPLAY \"account \" WS-ID \" \" WS-NAME",
+"539.99"
+],
+[
+30,
+"DISPLAY \"total: \" WS-TOTAL",
+"539.99"
+],
+[
+31,
+"STOP RUN",
+"539.99"
+]
+]
+}

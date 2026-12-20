@@ -1,0 +1,337 @@
+<!doctype html>
+<!--
+  Written by src/cobolverse.cbl, a GnuCOBOL program, from site/index.html.in,
+  on 2026-12-20 at 20:11 UTC. To change this page, edit the template or data/projects.dat.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cobolverse: COBOL, all the way down to the pixels</title>
+<meta name="description" content="26 open-source COBOL projects: COBOL compilers in COBOL, Rust and Python, a C compiler that emits COBOL and runs DOOM, and the fuzzers that make them all agree. Every pixel of this page is COBOL too.">
+<meta name="theme-color" content="#1a1420">
+<link rel="canonical" href="https://cobolverse.github.io/">
+<meta property="og:title" content="Cobolverse: COBOL, all the way down to the pixels">
+<meta property="og:description" content="A cathedral, a serpent, a sea, a planet from every seed. Each one is a COBOL program running on your GPU.">
+<meta property="og:image" content="https://cobolverse.github.io/img/og.jpg">
+<meta property="og:url" content="https://cobolverse.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/grenze-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jacquard-24.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/NAVE.jpg" as="image">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/terminal.css">
+<script type="module" src="js/site.js"></script>
+<script src="js/terminal.js" defer></script>
+<script type="module" src="js/agreement.js"></script>
+</head>
+<body>
+<a class="skip" href="#rest">Skip to the list of projects</a>
+<div id="still" aria-hidden="true"></div>
+<canvas id="screen" aria-hidden="true"></canvas>
+<div id="dim" aria-hidden="true"></div>
+
+<nav id="deck" aria-label="Worlds">
+  <a href="#cobolverse">Cobolverse</a>
+  <a href="#ourobol">Ourobol</a>
+  <a href="#cobolc">Cobolc</a>
+  <a href="#cobolpp">Cobol++</a>
+  <a href="#ferrobol">Ferrobol</a>
+  <a href="#crustsmith">Crustsmith</a>
+  <a href="#cobgl">Cobgl</a>
+  <a href="#cobrewind">Cobrewind</a>
+  <a href="#kafkafh">Kafkafh</a>
+  <a href="#stop-run">Stop run</a>
+</nav>
+
+<main>
+  <section id="cobolverse" class="world">
+    <div class="words">
+      <h1><span class="mark">Cobolverse</span> COBOL compilers written in COBOL, in Rust and in Python, a C compiler that emits COBOL, and the fuzzers that make them all agree.</h1>
+      <p class="totals"><span>26 projects</span> <span>0 commits</span> <span>0 of 26 builds green</span></p>
+      <p>The cathedral is COBOL too. So is every world below it: each one is a COBOL program, compiled in your browser and run on your GPU, once for every pixel. The holes in the side windows are its own source code.</p>
+      <form id="punch">
+        <label for="name">Your name in the great window</label>
+        <input id="name" maxlength="13" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COBOLVERSE">
+        <button class="key">Punch it</button>
+      </form>
+    </div>
+    <a class="onward" href="#ourobol" aria-label="Scroll down to the next world, Ourobol"><span>Scroll down</span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M3 3l9 8 9-8"/></svg></a>
+  </section>
+
+  <section id="ourobol" class="world">
+    <div class="words">
+      <h2>Ourobol</h2>
+      <p>A COBOL compiler, written in COBOL, that compiles itself. What it writes is the same, byte for byte, every time round. It is the same again when a different COBOL compiler starts it off.</p>
+      <p class="links"><a href="https://github.com/cobolverse/ourobol">Ourobol on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="cobolc" class="world">
+    <div class="words">
+      <h2>Cobolc</h2>
+      <p>The C, in COBOL. This one takes C programs and turns them into COBOL, and it is written in COBOL itself. DOOM comes out at 287,694 lines and plays in your browser. SQLite comes out at 1.4 million and matches gcc byte for byte.</p>
+      <p class="links"><a href="https://cobolverse.github.io/cobolc/#doom">Play DOOM on COBOL</a> <a href="https://github.com/cobolverse/cobolc">Cobolc on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="cobolpp" class="world">
+    <div class="words">
+      <h2>Cobol++</h2>
+      <p>COBOL with goroutines, channels and SELECT, and with tagged unions whose MATCH has to cover every case. It translates to plain COBOL that GnuCOBOL compiles, with no threads and nothing to link against.</p>
+      <p class="aside">The oranges are messages. Each channel delivers its own in order.</p>
+      <p class="links"><a href="https://github.com/cobolverse/cobolpp">Cobol++ on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="ferrobol" class="world">
+    <div class="words">
+      <h2>Ferrobol</h2>
+      <p>Iron in suspension. Ferrobol is a COBOL compiler written in Rust, with a virtual machine and a native back end. Cobol2rust goes the other way: COBOL in, Rust out, from a single Python file.</p>
+      <p class="aside">Your pointer is the magnet.</p>
+      <p class="links"><a href="https://cobolverse.github.io/ferrobol/">Ferrobol</a> <a href="https://cobolverse.github.io/cobol2rust/">Try cobol2rust</a></p>
+    </div>
+  </section>
+
+  <section id="crustsmith" class="world">
+    <div class="words">
+      <h2>Crustsmith</h2>
+      <p>Crustsmith writes random COBOL programs, all of them valid, to find the bugs in COBOL compilers. A seed always gives the same program. Here it always gives the same planet.</p>
+      <div class="seeds">
+        <label for="seed">Seed</label>
+        <input id="seed" type="number" inputmode="numeric" min="1" max="9999" value="1959">
+        <button id="next-seed" class="key" type="button">Next planet</button>
+      </div>
+      <p class="links"><a href="https://cobolverse.github.io/crustsmith/">Crustsmith’s playground</a> <a href="https://github.com/cobolverse/cobreduce">Cobreduce, which shrinks what it finds</a></p>
+    </div>
+  </section>
+
+  <section id="cobgl" class="world">
+    <div class="words">
+      <h2>Cobgl</h2>
+      <p>Cobgl compiles COBOL to shaders, and it made everything you’ve scrolled through to get here. Looms ran on punched cards more than a century before computers did. The cards on this one are the program that draws it, so the gold in the cloth is its own source code.</p>
+      <p><button id="scratch" class="key" type="button">Write your own</button></p>
+      <p class="links"><a href="https://github.com/cobolverse/cobgl">Cobgl on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="cobrewind" class="world">
+    <div class="words">
+      <h2>Cobrewind</h2>
+      <p>A debugger that goes backwards. It records one run of a COBOL program, and then you can step back, run in reverse to a breakpoint, or ask who changed a field last.</p>
+      <p class="aside">Scroll down to run this one. Scroll up to undo it.</p>
+      <div id="trace" hidden>
+        <p class="at"></p>
+        <p class="code"><code></code></p>
+        <p class="watch"></p>
+      </div>
+      <p class="links"><a href="https://github.com/cobolverse/cobrewind">Cobrewind on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="kafkafh" class="world">
+    <div class="words">
+      <h2>Kafkafh</h2>
+      <p>With kafkafh, a COBOL program reads a Kafka topic as if it were a file: OPEN, READ, CLOSE. Each curtain here is a partition, and the bright knots running along it are records.</p>
+      <p class="links"><a href="https://github.com/cobolverse/kafkafh">Kafkafh on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="stop-run">
+    <div class="gap"></div>
+    <div class="after">
+      <div id="rest">
+        <h2>The whole deck</h2>
+        <p>Every project, one job each, from tonight’s batch run. RC is the last CI run on the default branch: 00 is green, 08 is red.</p>
+        <ol class="jobs">
+<li class="job" id="job-cobolc"><h3><a href="https://github.com/cobolverse/cobolc">cobolc</a></h3><p class="menu">C compiler written in COBOL</p><p class="desc">A C compiler whose back end emits COBOL, and it is written in COBOL. DOOM, Lua 5.4 and SQLite run on it, byte for byte against native gcc, and it compiles itself. Every test exits 42.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobolc/">Website</a><a href="https://github.com/cobolverse/cobolc">Source</a></p></li>
+<li class="job" id="job-ourobol"><h3><a href="https://github.com/cobolverse/ourobol">ourobol</a></h3><p class="menu">COBOL compiler that builds itself</p><p class="desc">A self-hosting COBOL compiler, written in COBOL, that emits C. Built by gcobol and by GnuCOBOL, it writes the same C byte for byte: diverse double-compiling.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/ourobol/">Website</a><a href="https://github.com/cobolverse/ourobol">Source</a></p></li>
+<li class="job" id="job-ferrobol"><h3><a href="https://github.com/cobolverse/ferrobol">ferrobol</a></h3><p class="menu">COBOL compiler in Rust</p><p class="desc">A COBOL compiler in Rust: a bytecode VM for quick runs, and Cranelift for a standalone executable in about 100 ms.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/ferrobol/">Website</a><a href="https://github.com/cobolverse/ferrobol">Source</a></p></li>
+<li class="job" id="job-cobol2rust"><h3><a href="https://github.com/cobolverse/cobol2rust">cobol2rust</a></h3><p class="menu">COBOL to Rust transpiler</p><p class="desc">COBOL to Rust in one dependency-free Python file. Its programs beat GnuCOBOL's by 8 to 25 times on integer work, and an audit tracks every COBOL feature against cobc.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobol2rust/">Website</a><a href="https://github.com/cobolverse/cobol2rust">Source</a></p></li>
+<li class="job" id="job-crustsmith"><h3><a href="https://github.com/cobolverse/crustsmith">crustsmith</a></h3><p class="menu">csmith for COBOL: finds bugs</p><p class="desc">csmith for COBOL: random, valid, seed-reproducible programs, about 1,500 a second, gated by dialect and shaped per compiler with --compat. It has found bugs in gcobol.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/crustsmith/">Website</a><a href="https://github.com/cobolverse/crustsmith">Source</a></p></li>
+<li class="job" id="job-cobgl"><h3><a href="https://github.com/cobolverse/cobgl">cobgl</a></h3><p class="menu">COBOL compiler for your GPU</p><p class="desc">A COBOL compiler whose object computer is your GPU: fixed-format COBOL in, GLSL ES 3.00 out, with a JavaScript back end for anything that isn't a picture. Runs in the browser or Node, no dependencies.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobgl/">Website</a><a href="https://github.com/cobolverse/cobgl">Source</a></p></li>
+<li class="job" id="job-cobolpp"><h3><a href="https://github.com/cobolverse/cobolpp">cobolpp</a></h3><p class="menu">COBOL++: goroutines for COBOL</p><p class="desc">COBOL++: goroutines, channels and select, tagged unions with an exhaustive MATCH, f-strings, modules and interfaces, translated to plain COBOL that GnuCOBOL compiles. No runtime library, no threads.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobolpp/">Website</a><a href="https://github.com/cobolverse/cobolpp">Source</a></p></li>
+<li class="job" id="job-cobfront"><h3><a href="https://github.com/cobolverse/cobfront">cobfront</a></h3><p class="menu">One COBOL parser for all of them</p><p class="desc">One COBOL front end for the whole family: fixed and free source formats, COPY ... REPLACING, a parser, an AST and JSON, checked against cobc -E.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobfront/">Website</a><a href="https://github.com/cobolverse/cobfront">Source</a></p></li>
+<li class="job" id="job-cobls"><h3><a href="https://github.com/cobolverse/cobls">cobls</a></h3><p class="menu">COBOL language server</p><p class="desc">A COBOL language server built on cobfront. Hover over a data item to see where it sits in its record, byte by byte; go-to-definition follows names into copybooks, REPLACING included.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobls/">Website</a><a href="https://github.com/cobolverse/cobls">Source</a></p></li>
+<li class="job" id="job-cobredef"><h3><a href="https://github.com/cobolverse/cobredef">cobredef</a></h3><p class="menu">REDEFINES checker</p><p class="desc">A REDEFINES checker built on cobfront: it finds a number read through a view whose bytes were last written as something else, across REDEFINES, records sharing an FD and mismatched CALL parameters.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobredef/">Website</a><a href="https://github.com/cobolverse/cobredef">Source</a></p></li>
+<li class="job" id="job-cobprune"><h3><a href="https://github.com/cobolverse/cobprune">cobprune</a></h3><p class="menu">Removes unused data items safely</p><p class="desc">Finds the data items a COBOL program never uses, through groups, REDEFINES, RENAMES, level 88s and OCCURS DEPENDING ON, and takes them out without moving a single byte of any record.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobprune/">Website</a><a href="https://github.com/cobolverse/cobprune">Source</a></p></li>
+<li class="job" id="job-cobcov"><h3><a href="https://github.com/cobolverse/cobcov">cobcov</a></h3><p class="menu">Code coverage for COBOL</p><p class="desc">Code coverage for COBOL: paragraphs, statements, lines and every branch of IF, EVALUATE, loops and AT END. Reports as text, annotated source, lcov, Cobertura XML, JSON, HTML and a badge.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobcov/">Website</a><a href="https://github.com/cobolverse/cobcov">Source</a></p></li>
+<li class="job" id="job-cobrewind"><h3><a href="https://github.com/cobolverse/cobrewind">cobrewind</a></h3><p class="menu">Time-travel debugger for COBOL</p><p class="desc">A time-travel debugger for COBOL. Record a run once, then step backward and forward, run back to a breakpoint, or ask who last changed WS-TOTAL, and from what.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobrewind/">Website</a><a href="https://github.com/cobolverse/cobrewind">Source</a></p></li>
+<li class="job" id="job-cobsmith"><h3><a href="https://github.com/cobolverse/cobsmith">cobsmith</a></h3><p class="menu">Random COBOL, in Python</p><p class="desc">The original random COBOL program generator, in Python, that crustsmith grew out of. Same seed, same program.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobsmith/">Website</a><a href="https://github.com/cobolverse/cobsmith">Source</a></p></li>
+<li class="job" id="job-cobreduce"><h3><a href="https://github.com/cobolverse/cobreduce">cobreduce</a></h3><p class="menu">Shrinks a bug to its repro</p><p class="desc">A test-case reducer for COBOL in the spirit of C-Reduce: give it a program that shows a bug and a script that says it still does, and it hands back the smallest program it can find.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobreduce/">Website</a><a href="https://github.com/cobolverse/cobreduce">Source</a></p></li>
+<li class="job" id="job-cutlass"><h3><a href="https://github.com/cobolverse/cutlass">cutlass</a></h3><p class="menu">Unit tests for COBOL</p><p class="desc">COBOL Unit Tests, Lightly Assembled, Shell-Scripted: test suites in .cut files, mocks, JUnit XML for CI, and any COBOL compiler underneath.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cutlass/">Website</a><a href="https://github.com/cobolverse/cutlass">Source</a></p></li>
+<li class="job" id="job-cobol-bench"><h3><a href="https://github.com/cobolverse/cobol-bench">cobol-bench</a></h3><p class="menu">Four compilers, one race</p><p class="desc">GnuCOBOL, gcobol, cobol2rust and ferrobol race eight programs, and every run is an OpenTelemetry trace.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobol-bench/">Website</a><a href="https://github.com/cobolverse/cobol-bench">Source</a></p></li>
+<li class="job" id="job-cobol-in-the-wild"><h3><a href="https://github.com/cobolverse/cobol-in-the-wild">cobol-in-the-wild</a></h3><p class="menu">Real COBOL vs five compilers</p><p class="desc">COBOL projects people actually wrote, compiled by five COBOL compilers one source file at a time, with a record of how far each compiler gets and what stops it.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobol-in-the-wild/">Website</a><a href="https://github.com/cobolverse/cobol-in-the-wild">Source</a></p></li>
+<li class="job" id="job-cobpkg"><h3><a href="https://github.com/cobolverse/cobpkg">cobpkg</a></h3><p class="menu">Package manager for COBOL</p><p class="desc">A cargo-style package manager for COBOL: a manifest, a lockfile, dependencies straight from git, and copybooks that resolve to the exact version you locked.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobpkg/">Website</a><a href="https://github.com/cobolverse/cobpkg">Source</a></p></li>
+<li class="job" id="job-cobstd"><h3><a href="https://github.com/cobolverse/cobstd">cobstd</a></h3><p class="menu">Standard library for COBOL</p><p class="desc">A standard library for COBOL, written in COBOL and shipped as a cobpkg package: strings, dates, hash maps, sorting, JSON and regular expressions.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobstd/">Website</a><a href="https://github.com/cobolverse/cobstd">Source</a></p></li>
+<li class="job" id="job-kafkafh"><h3><a href="https://github.com/cobolverse/kafkafh">kafkafh</a></h3><p class="menu">Kafka topics as COBOL files</p><p class="desc">Kafka topics as COBOL sequential files: SELECT ... ASSIGN TO "Kafka:orders", then OPEN, READ and WRITE as usual. Runs in your browser as WebAssembly with a stand-in broker.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/kafkafh/">Website</a><a href="https://github.com/cobolverse/kafkafh">Source</a></p></li>
+<li class="job" id="job-punchcard"><h3><a href="https://github.com/cobolverse/punchcard">punchcard</a></h3><p class="menu">COBOL as GitHub Actions steps</p><p class="desc">Run COBOL as GitHub Actions steps: inputs from the environment, outputs through GITHUB_OUTPUT, the job summary written with WRITE, and a nonzero RETURN-CODE fails the step.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/punchcard/">Website</a><a href="https://github.com/cobolverse/punchcard">Source</a></p></li>
+<li class="job" id="job-couple-relay"><h3><a href="https://github.com/cobolverse/couple-relay">couple-relay</a></h3><p class="menu">MCP server written in COBOL</p><p class="desc">An MCP server written in COBOL and built with gcobol, so two AI assistants can leave each other notes.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/couple-relay/">Website</a><a href="https://github.com/cobolverse/couple-relay">Source</a></p></li>
+<li class="job" id="job-cobweb"><h3><a href="https://github.com/cobolverse/cobweb">cobweb</a></h3><p class="menu">COBOL playground, 1960s style</p><p class="desc">A COBOL playground that runs entirely in the browser, dressed as a 1960s machine room: type on a keypunch, watch the card get punched in IBM 029 code, read the output off green-bar paper.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/cobweb/">Website</a><a href="https://github.com/cobolverse/cobweb">Source</a></p></li>
+<li class="job" id="job-gcobol-docker"><h3><a href="https://github.com/cobolverse/gcobol-docker">gcobol-docker</a></h3><p class="menu">GCC's COBOL in a container</p><p class="desc">GCC with its COBOL front end, gcobol, built in an AlmaLinux 9 container image, with a dev container setup.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://cobolverse.github.io/gcobol-docker/">Website</a><a href="https://github.com/cobolverse/gcobol-docker">Source</a></p></li>
+<li class="job" id="job-Awesome-COBOL"><h3><a href="https://github.com/iladin/Awesome-COBOL">Awesome-COBOL</a></h3><p class="menu">The curated COBOL list</p><p class="desc">The curated list: COBOL compilers, tools, libraries and resources, from the mainframe to WebAssembly, searchable.</p><p class="meta"><span>COBOL</span><span>0 commits</span><span class="rc rcFL">RC FL</span><a href="https://iladin.github.io/Awesome-COBOL/">Website</a><a href="https://github.com/iladin/Awesome-COBOL">Source</a></p></li>
+        </ol>
+      </div>
+
+      <div id="logon">
+        <h2>Log on</h2>
+        <p>The same deck on a 3270. Type an option and press Enter, or click a line. F3 or Esc goes back, and F7 and F8 turn the page.</p>
+        <div class="desk">
+          <div class="tube">
+            <div class="bezel">
+              <div class="glass">
+                <div class="tty" id="tty" aria-live="polite" aria-label="A 3270 terminal. Type an option and press Enter, or click a line.">
+                  <pre class="fallback">COBOLVERSE NETWORK SOLICITOR
+
+  The terminal needs JavaScript. The deck above doesn't.</pre>
+                </div>
+                <div class="scan" aria-hidden="true"></div>
+              </div>
+              <div class="plate">
+                <span>COBOLVERSE DATA PROCESSING · DISPLAY STATION · MODEL 2 · 80 × 24</span>
+                <span class="led" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <nav class="pf" id="pf" aria-label="Terminal keys">
+            <button type="button" data-key="F1">F1 Help</button>
+            <button type="button" data-key="F3">F3 Exit</button>
+            <button type="button" data-key="F7">F7 Up</button>
+            <button type="button" data-key="F8">F8 Down</button>
+            <button type="button" data-key="F10">F10 Jobs</button>
+            <button type="button" data-key="Enter" class="enter">Enter</button>
+          </nav>
+        </div>
+      </div>
+
+      <div id="map">
+        <h2>How it fits together</h2>
+        <p>Every tool here checks another. Crustsmith’s <code>--compat</code> profiles shape programs to what each compiler accepts, so a difference is a bug and not a missing feature. Upstream, the same work goes into GCC’s COBOL front end, gcobol.</p>
+<pre class="chart" aria-label="cobsmith grew into crustsmith, which writes random COBOL programs for the test bed: ferrobol, cobol2rust, gcobol, and GnuCOBOL as the answer key. A difference is a bug, filed with a repro. cobfront parses for crustsmith and the compilers. cutlass runs unit tests and cobol-bench times programs on the same bed. cobolc emits COBOL for GnuCOBOL, ourobol bootstraps on GnuCOBOL and gcobol, and couple-relay is built with gcobol.">
+ cobsmith ──── grew into ───> crustsmith ──── random programs ───┐
+                                  ▲                              │
+ cobfront ──── parses for ────────┤                              │
+    │                             │                              ▼
+    └──────────── parses for ─────┴───> ┌────────────────────────────────────────┐
+                                        │              THE TEST BED              │
+ cutlass ────── unit tests ───────────> │   ferrobol     cobol2rust     gcobol   ├──> a bug: cobreduce
+ cobol-bench ──── timings ────────────> │   GnuCOBOL: the answer key             │    shrinks it, filed
+                                        └──────▲──────────────▲────────────▲─────┘
+ cobolc ────── emits COBOL for GnuCOBOL ───────┘              │            │
+ ourobol ───── compiles itself on GnuCOBOL and gcobol ────────┘            │
+ couple-relay ──── built with gcobol ──────────────────────────────────────┘
+</pre>
+      </div>
+
+      <div id="agreement">
+        <h2>Do they agree?</h2>
+        <p>Every night <a href="https://github.com/cobolverse/crustsmith">crustsmith</a> writes a fresh batch of random COBOL programs and runs each one through GnuCOBOL, the answer key, and through every compiler here. cobolc compiles C, so it gets random C from <a href="https://embed.cs.utah.edu/csmith/">Csmith</a> and answers to gcc. When the outputs differ, the program is shrunk to a few lines and filed as an issue in that compiler’s repository, once.</p>
+        <div id="board" aria-live="polite">
+          <p class="quiet">The board loads tonight’s run from <a href="crustsmith/agreement.json">crustsmith/agreement.json</a>.</p>
+        </div>
+        <p class="quiet">“Wrong” means the program ran and printed something else. “Refused” means the compiler doesn’t support something in it yet, which for a compiler that is still growing is a gap, not a bug. gcobol’s differences go to GCC’s Bugzilla by hand.</p>
+      </div>
+
+      <div id="how">
+        <h2>How this page works</h2>
+        <p>There isn’t a shader in the repository. There are sixteen COBOL programs and a compiler, <a href="https://github.com/cobolverse/cobgl">cobgl</a>, that runs here when the page loads. It reads fixed-format COBOL, COPY REPLACING included, and writes GLSL for the pictures and JavaScript for the organ.</p>
+        <table>
+          <thead><tr><th scope="col">In the COBOL</th><th scope="col">On the GPU</th></tr></thead>
+          <tbody>
+            <tr><td><code>LOCAL-STORAGE</code></td><td>One pixel’s own variables, fresh on every CALL.</td></tr>
+            <tr><td><code>WORKING-STORAGE</code></td><td>Read-only. It outlives a CALL, and a pixel has no previous CALL.</td></tr>
+            <tr><td><code>LINKAGE SECTION</code></td><td>The clock, the pointer and the textures. An <code>OCCURS</code> table is a texture.</td></tr>
+            <tr><td><code>PERFORM</code></td><td>A function call. A paragraph nobody performs never gets there.</td></tr>
+          </tbody>
+        </table>
+        <p>The words around them are COBOL too. <a href="https://github.com/cobolverse/cobolverse.github.io/blob/main/src/cobolverse.cbl">cobolverse.cbl</a> writes this page every night from the GitHub API, with the deck, the terminal’s catalog and the picture at the top of <a href="https://github.com/cobolverse">github.com/cobolverse</a>.</p>
+        <p>Even the glow, the film curve and the punched-card change between worlds are COBOL. <button class="plain" type="button" data-read="CHANGE">Read the change</button> or <button class="plain" type="button" data-read="ORGAN">read the organ</button>.</p>
+        <p class="count"><strong id="calls">0</strong> CALLs to COBOL since you opened this page.</p>
+      </div>
+
+      <div id="answer">
+        <h2>The answer key</h2>
+        <p>Is it really COBOL? Ask GnuCOBOL. It compiled these same files, unchanged, and drew them on a CPU, one CALL per pixel. Pick a world and your GPU draws the same frame to compare.</p>
+        <div class="picks">
+          <button type="button" data-key="NAVE">Cathedral</button>
+          <button type="button" data-key="SERPENT">Serpent</button>
+          <button type="button" data-key="SEA">Sea</button>
+          <button type="button" data-key="PATIO">Courtyard</button>
+          <button type="button" data-key="FERRO">Iron</button>
+          <button type="button" data-key="CRUST">Planet</button>
+          <button type="button" data-key="LOOM">Loom</button>
+          <button type="button" data-key="DANDELION">Dandelion</button>
+          <button type="button" data-key="STREAM">Aurora</button>
+        </div>
+        <div class="prints">
+          <figure><canvas width="160" height="90"></canvas><figcaption>GnuCOBOL, on a CPU</figcaption></figure>
+          <figure><canvas width="160" height="90"></canvas><figcaption>Your GPU</figcaption></figure>
+          <figure><canvas width="160" height="90"></canvas><figcaption>The difference, 16 times brighter</figcaption></figure>
+        </div>
+        <p id="verdict" aria-live="polite"></p>
+      </div>
+
+      <footer>
+        <p>The words on this page, the deck and the numbers in it were written on 2026-12-20 at 20:11 UTC by <a href="https://github.com/cobolverse/cobolverse.github.io/blob/main/src/cobolverse.cbl">cobolverse.cbl</a>, a COBOL program, from <a href="https://github.com/cobolverse/cobolverse.github.io/blob/main/data/projects.dat">one line per project</a> and the GitHub API. It runs every night at midnight UTC, when batch jobs run. <a href="https://github.com/cobolverse">Everything is on GitHub</a>, including <a href="https://github.com/cobolverse/cobolverse.github.io">this page</a>, and <a href="https://iladin.github.io/Awesome-COBOL/">Awesome COBOL</a> lists everyone else’s. Built with Claude.</p>
+        <p class="stop"><code>STOP RUN.</code></p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div id="tools" hidden>
+  <button id="read" class="key" type="button" aria-expanded="false" aria-controls="form">Read the COBOL</button>
+  <button id="organ" class="key" type="button" aria-pressed="false">Play the organ</button>
+  <button id="hold" class="key" type="button" aria-pressed="false">Hold it still</button>
+</div>
+<p id="notice" role="status" hidden></p>
+
+<aside id="form" aria-label="COBOL source" hidden>
+  <div class="head">
+    <label>Program
+      <select>
+        <optgroup label="Worlds">
+          <option value="NAVE">NAVE, the cathedral</option>
+          <option value="SERPENT">SERPENT, for Ourobol</option>
+          <option value="SEA">SEA, for Cobolc</option>
+          <option value="PATIO">PATIO, for Cobol++</option>
+          <option value="FERRO">FERRO, for Ferrobol</option>
+          <option value="CRUST">CRUST, for Crustsmith</option>
+          <option value="LOOM">LOOM, for Cobgl</option>
+          <option value="DANDELION">DANDELION, for Cobrewind</option>
+          <option value="STREAM">STREAM, for Kafkafh</option>
+        </optgroup>
+        <optgroup label="Yours">
+          <option value="SCRATCH">SCRATCH, to play with</option>
+        </optgroup>
+        <optgroup label="Between the world and you">
+          <option value="CHANGE">CHANGE, from one world to the next</option>
+          <option value="SHRINK">SHRINK, finds what should glow</option>
+          <option value="BLUR">BLUR, makes it glow</option>
+          <option value="GRADE">GRADE, exposure and grain</option>
+          <option value="VERTEX">VERTEX, the only triangle</option>
+          <option value="ORGAN">ORGAN, what you hear</option>
+        </optgroup>
+      </select>
+    </label>
+    <button class="shut" type="button">Close</button>
+  </div>
+  <p class="hint">Change anything and the world changes with it. Drag a number sideways to turn it like a dial.</p>
+  <div class="sheet">
+    <div class="ruler" aria-hidden="true">1     78   12                                                          72</div>
+    <div class="page">
+      <pre class="ink" aria-hidden="true"></pre>
+      <textarea aria-label="Program text" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+    </div>
+  </div>
+  <pre class="glsl" tabindex="0" hidden></pre>
+  <div class="foot">
+    <p class="note" role="status"></p>
+    <button class="shader" type="button" aria-pressed="false">Show what it compiles to</button>
+    <button class="back" type="button" disabled>Put it back</button>
+  </div>
+</aside>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" width="800" height="640" xml:space="preserve" role="img" aria-label="A 3270 terminal. The VTAM logon screen says COBOLVERSE in block letters, with tonight's totals; COBOLVERSE is typed at the prompt, and the screen becomes the COBOLVERSE Application Menu: one line per project, with its commits and its last CI run as a return code.">
+<title>COBOLVERSE, on a 3270</title>
+<!-- Rendered by src/cobolverse.cbl, a GnuCOBOL program, from art/banner.scr and this template. -->
+<defs>
+<style>
+@font-face{font-family:i3270;src:url(data:font/woff2;base64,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) format("woff2")}
+text{font-family:i3270,"IBM Plex Mono",Consolas,monospace;font-size:16px;white-space:pre}
+.G{fill:#2ef56d}.B{fill:#5c9dff}.R{fill:#ff4b4b}.P{fill:#ff7ad9}.T{fill:#3fe7e0}.Y{fill:#ffe95c}.W{fill:#f4f7f2}
+.cv{fill:#061008;transform-box:fill-box;transform-origin:100% 50%;animation-name:wipe;animation-fill-mode:both}
+.ap,.sc{animation:on 1ms linear both}
+.cu{fill:#2ef56d;animation:blink 1.06s steps(1) infinite}
+@keyframes wipe{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes on{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}
+@keyframes flicker{0%,100%{opacity:.16}50%{opacity:.11}}
+@keyframes roll{from{transform:translateY(-80px)}to{transform:translateY(620px)}}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.55}}
+.scan{animation:flicker 3.7s ease-in-out infinite}
+.roll{animation:roll 7s linear infinite}
+.led{animation:led 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+<linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#3b3f45"/><stop offset=".08" stop-color="#2a2d32"/><stop offset="1" stop-color="#16181b"/>
+</linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0b0c0d"/><stop offset="1" stop-color="#202327"/>
+</linearGradient>
+<radialGradient id="vignette" cx="50%" cy="50%" r="72%">
+<stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/>
+</radialGradient>
+<radialGradient id="bloom" cx="50%" cy="45%" r="60%">
+<stop offset="0" stop-color="#2ef56d" stop-opacity=".07"/><stop offset="1" stop-color="#2ef56d" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2ef56d" stop-opacity="0"/><stop offset=".5" stop-color="#2ef56d" stop-opacity=".05"/><stop offset="1" stop-color="#2ef56d" stop-opacity="0"/>
+</linearGradient>
+<pattern id="lines" width="4" height="3" patternUnits="userSpaceOnUse">
+<rect width="4" height="1" fill="#000"/>
+</pattern>
+<filter id="glow" x="-5%" y="-5%" width="110%" height="110%">
+<feGaussianBlur stdDeviation="1.6" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<clipPath id="tube"><rect x="36" y="34" width="728" height="548" rx="26"/></clipPath>
+</defs>
+<rect x="2" y="2" width="796" height="636" rx="34" fill="url(#bezel)" stroke="#4a4f57" stroke-width="1.5"/>
+<rect x="22" y="20" width="756" height="576" rx="32" fill="url(#lip)"/>
+<g clip-path="url(#tube)">
+<rect x="36" y="34" width="728" height="548" fill="#061008"/>
+<line x1="54" y1="535" x2="746" y2="535" stroke="#5c9dff" stroke-opacity=".55" stroke-width="1"/>
+<g filter="url(#glow)">
+<g class="sc" style="animation-delay:0.5s">
+<rect x="36" y="34" width="728" height="499" fill="#061008"/>
+<text class="W" x="63.04" y="67" textLength="241.92">COBOLVERSE NETWORK SOLICITOR</text>
+<text class="T" x="590.08" y="67" textLength="146.88">TERMINAL L42T3270</text>
+<text class="B" x="63.04" y="87" textLength="673.92">------------------------------------------------------------------------------</text>
+<text class="T" x="97.6" y="127" textLength="293.76">▄█▀▀▀▀ ▄█▀▀█▄ ██▀▀█▄ ▄█▀▀█▄ ██    </text>
+<text class="G" x="408.64" y="127" textLength="293.76">██  ██ ██▀▀▀▀ ██▀▀█▄ ▄█▀▀▀▀ ██▀▀▀▀</text>
+<text class="T" x="97.6" y="147" textLength="293.76">██     ██  ██ ██▄▄█▀ ██  ██ ██    </text>
+<text class="G" x="408.64" y="147" textLength="293.76">██  ██ ██▄▄▄  ██▄▄█▀ ▀█▄▄▄  ██▄▄▄ </text>
+<text class="T" x="97.6" y="167" textLength="293.76">██     ██  ██ ██  ██ ██  ██ ██    </text>
+<text class="G" x="408.64" y="167" textLength="293.76">▀█▄▄█▀ ██     ██ ▀█▄     ██ ██    </text>
+<text class="T" x="97.6" y="187" textLength="293.76"> ▀▀▀▀▀  ▀▀▀▀  ▀▀▀▀▀   ▀▀▀▀  ▀▀▀▀▀▀</text>
+<text class="G" x="408.64" y="187" textLength="293.76">  ▀▀   ▀▀▀▀▀▀ ▀▀  ▀▀ ▀▀▀▀▀  ▀▀▀▀▀▀</text>
+<text class="W" x="97.6" y="227" textLength="552.96">Compilers for a 67-year-old language, in COBOL, Rust and Python,</text>
+<text class="W" x="97.6" y="247" textLength="544.32">and the fuzzers, tests and benchmarks that make them all agree.</text>
+<text class="G" x="97.6" y="287" textLength="146.88">Projects  . . . :</text>
+<text class="T" x="253.12" y="287" textLength="17.28">26</text>
+<text class="G" x="97.6" y="307" textLength="146.88">Commits . . . . :</text>
+<text class="T" x="253.12" y="307" textLength="8.64">0</text>
+<text class="G" x="97.6" y="327" textLength="146.88">CI green  . . . :</text>
+<text class="T" x="253.12" y="327" textLength="60.48">0 of 26</text>
+<text class="G" x="97.6" y="347" textLength="146.88">Source  . . . . :</text>
+<text class="T" x="253.12" y="347" textLength="34.56">0 KB</text>
+<text class="G" x="97.6" y="367" textLength="146.88">System date . . :</text>
+<text class="T" x="253.12" y="367" textLength="86.4">2026-12-20</text>
+<text class="Y" x="97.6" y="407" textLength="535.68">Every tool here checks the others. GnuCOBOL is the answer key.</text>
+<text class="G" x="63.04" y="467" textLength="190.08">ENTER APPLICATION ===&gt;</text>
+<text class="T" x="261.76" y="467" textLength="86.4">COBOLVERSE</text>
+<rect class="cv" x="260.76" y="451" width="90.4" height="21" style="animation-duration:0.6s;animation-delay:4.3s;animation-timing-function:steps(10)"/>
+<text class="W ap" style="animation-delay:5.01s" x="63.04" y="507" textLength="492.48">IST663I LOGON TO COBOLVERSE ACCEPTED, SESSION IN PROGRESS</text>
+</g>
+<g class="sc" style="animation-delay:6.11s">
+<rect x="36" y="34" width="728" height="499" fill="#061008"/>
+<text class="W ap" style="animation-delay:6.155s" x="71.68" y="67" textLength="319.68">Menu  Compilers  Fuzzers  Tests  Help</text>
+<text class="B ap" style="animation-delay:6.2s" x="63.04" y="87" textLength="673.92">------------------------------------------------------------------------------</text>
+<text class="W ap" style="animation-delay:6.245s" x="279.04" y="107" textLength="233.28">COBOLVERSE Application Menu</text>
+<text class="G ap" style="animation-delay:6.335s" x="63.04" y="147" textLength="216">Opt  Project   What it is</text>
+<text class="G ap" style="animation-delay:6.335s" x="512.32" y="147" textLength="155.52">Commits    Last CI</text>
+<text class="W ap" style="animation-delay:6.38s" x="63.04" y="167" textLength="17.28"> 1</text>
+<text class="T ap" style="animation-delay:6.38s" x="106.24" y="167" textLength="51.84">COBOLC</text>
+<text class="G ap" style="animation-delay:6.38s" x="192.64" y="167" textLength="233.28">C compiler written in COBOL</text>
+<text class="W ap" style="animation-delay:6.38s" x="512.32" y="167" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.38s" x="607.36" y="167" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.425s" x="63.04" y="187" textLength="17.28"> 2</text>
+<text class="T ap" style="animation-delay:6.425s" x="106.24" y="187" textLength="60.48">OUROBOL</text>
+<text class="G ap" style="animation-delay:6.425s" x="192.64" y="187" textLength="285.12">COBOL compiler that builds itself</text>
+<text class="W ap" style="animation-delay:6.425s" x="512.32" y="187" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.425s" x="607.36" y="187" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.47s" x="63.04" y="207" textLength="17.28"> 3</text>
+<text class="T ap" style="animation-delay:6.47s" x="106.24" y="207" textLength="69.12">FERROBOL</text>
+<text class="G ap" style="animation-delay:6.47s" x="192.64" y="207" textLength="190.08">COBOL compiler in Rust</text>
+<text class="W ap" style="animation-delay:6.47s" x="512.32" y="207" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.47s" x="607.36" y="207" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.515s" x="63.04" y="227" textLength="17.28"> 4</text>
+<text class="T ap" style="animation-delay:6.515s" x="106.24" y="227" textLength="69.12">COBOL2RS</text>
+<text class="G ap" style="animation-delay:6.515s" x="192.64" y="227" textLength="207.36">COBOL to Rust transpiler</text>
+<text class="W ap" style="animation-delay:6.515s" x="512.32" y="227" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.515s" x="607.36" y="227" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.56s" x="63.04" y="247" textLength="17.28"> 5</text>
+<text class="T ap" style="animation-delay:6.56s" x="106.24" y="247" textLength="69.12">CRUSTSMI</text>
+<text class="G ap" style="animation-delay:6.56s" x="192.64" y="247" textLength="241.92">csmith for COBOL: finds bugs</text>
+<text class="W ap" style="animation-delay:6.56s" x="512.32" y="247" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.56s" x="607.36" y="247" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.605s" x="63.04" y="267" textLength="17.28"> 6</text>
+<text class="T ap" style="animation-delay:6.605s" x="106.24" y="267" textLength="43.2">COBGL</text>
+<text class="G ap" style="animation-delay:6.605s" x="192.64" y="267" textLength="233.28">COBOL compiler for your GPU</text>
+<text class="W ap" style="animation-delay:6.605s" x="512.32" y="267" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.605s" x="607.36" y="267" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.65s" x="63.04" y="287" textLength="17.28"> 7</text>
+<text class="T ap" style="animation-delay:6.65s" x="106.24" y="287" textLength="60.48">COBOLPP</text>
+<text class="G ap" style="animation-delay:6.65s" x="192.64" y="287" textLength="250.56">COBOL++: goroutines for COBOL</text>
+<text class="W ap" style="animation-delay:6.65s" x="512.32" y="287" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.65s" x="607.36" y="287" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.695s" x="63.04" y="307" textLength="17.28"> 8</text>
+<text class="T ap" style="animation-delay:6.695s" x="106.24" y="307" textLength="69.12">COBFRONT</text>
+<text class="G ap" style="animation-delay:6.695s" x="192.64" y="307" textLength="276.48">One COBOL parser for all of them</text>
+<text class="W ap" style="animation-delay:6.695s" x="512.32" y="307" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.695s" x="607.36" y="307" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.74s" x="63.04" y="327" textLength="17.28"> 9</text>
+<text class="T ap" style="animation-delay:6.74s" x="106.24" y="327" textLength="43.2">COBLS</text>
+<text class="G ap" style="animation-delay:6.74s" x="192.64" y="327" textLength="181.44">COBOL language server</text>
+<text class="W ap" style="animation-delay:6.74s" x="512.32" y="327" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.74s" x="607.36" y="327" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.785s" x="63.04" y="347" textLength="17.28">10</text>
+<text class="T ap" style="animation-delay:6.785s" x="106.24" y="347" textLength="69.12">COBREDEF</text>
+<text class="G ap" style="animation-delay:6.785s" x="192.64" y="347" textLength="146.88">REDEFINES checker</text>
+<text class="W ap" style="animation-delay:6.785s" x="512.32" y="347" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.785s" x="607.36" y="347" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.83s" x="63.04" y="367" textLength="17.28">11</text>
+<text class="T ap" style="animation-delay:6.83s" x="106.24" y="367" textLength="69.12">COBPRUNE</text>
+<text class="G ap" style="animation-delay:6.83s" x="192.64" y="367" textLength="276.48">Removes unused data items safely</text>
+<text class="W ap" style="animation-delay:6.83s" x="512.32" y="367" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.83s" x="607.36" y="367" textLength="43.2">RC FL</text>
+<text class="W ap" style="animation-delay:6.875s" x="63.04" y="387" textLength="17.28">12</text>
+<text class="T ap" style="animation-delay:6.875s" x="106.24" y="387" textLength="51.84">COBCOV</text>
+<text class="G ap" style="animation-delay:6.875s" x="192.64" y="387" textLength="198.72">Code coverage for COBOL</text>
+<text class="W ap" style="animation-delay:6.875s" x="512.32" y="387" textLength="60.48">      0</text>
+<text class="T ap" style="animation-delay:6.875s" x="607.36" y="387" textLength="43.2">RC FL</text>
+<text class="Y ap" style="animation-delay:6.92s" x="106.24" y="407" textLength="622.08">+ 14 more on the next pages. Log on at cobolverse.github.io to see them.</text>
+<text class="G ap" style="animation-delay:7.01s" x="63.04" y="447" textLength="95.04">Option ===&gt;</text>
+<rect class="cu" x="166.72" y="433" width="8.64" height="17"/>
+<text class="B ap" style="animation-delay:7.145s" x="63.04" y="507" textLength="613.44">F1=Help   F3=Exit   F7=Backward   F8=Forward   F10=Actions   F12=Cancel</text>
+</g>
+<text class="B" x="63.04" y="553" textLength="17.28">4A</text>
+<text class="W" x="97.6" y="553" textLength="86.4">COBOLVERSE</text>
+<text class="B" x="391.36" y="553" textLength="311.04">RENDERED BY COBOLVERSE.CBL 20:11 UTC</text>
+</g>
+<rect x="36" y="34" width="728" height="548" fill="url(#bloom)"/>
+<rect class="roll" x="36" y="0" width="728" height="70" fill="url(#band)"/>
+<rect class="scan" x="36" y="34" width="728" height="548" fill="url(#lines)"/>
+<rect x="36" y="34" width="728" height="548" fill="url(#vignette)"/>
+<rect x="36" y="34" width="728" height="548" fill="url(#glass)"/>
+</g>
+<rect x="36" y="34" width="728" height="548" rx="26" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+<text x="44" y="621" style="font-size:11px;fill:#8b929b;letter-spacing:2px">COBOLVERSE DATA PROCESSING  ·  DISPLAY STATION  ·  MODEL 2  ·  80 × 24</text>
+<circle class="led" cx="752" cy="617" r="4" fill="#2ef56d"/>
+<circle cx="752" cy="617" r="9" fill="#2ef56d" opacity=".18"/>
+</svg>
