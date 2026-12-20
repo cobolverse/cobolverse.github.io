@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  Written by src/cobolverse.cbl, a GnuCOBOL program, from site/index.html.in,
+  on @@DATE@@ at @@TIME@@ UTC. To change this page, edit the template or data/projects.dat.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cobolverse: COBOL compilers, and the tools that make them agree</title>
+<meta name="description" content="@@REPOS@@ open-source COBOL projects: a C compiler written in COBOL that runs DOOM, COBOL compilers in COBOL, Rust and Python, fuzzers, unit tests and benchmarks, all checked against GnuCOBOL.">
+<meta property="og:title" content="cobolverse">
+<meta property="og:description" content="Compilers for a @@AGE@@-year-old language, in COBOL, Rust and Python, and the fuzzers, tests and benchmarks that make them all agree.">
+<meta property="og:image" content="https://cobolverse.github.io/og.png">
+<meta property="og:url" content="https://cobolverse.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050806">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/3270.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#catalog">Skip the terminal and go to the catalog</a>
+
+<header class="desk">
+  <div class="tube" id="tube">
+    <div class="bezel">
+      <div class="glass">
+        <div class="screen" id="screen" aria-live="polite" aria-label="A 3270 terminal. Type an option and press Enter, or click a line.">
+          <pre class="fallback">COBOLVERSE NETWORK SOLICITOR
+
+  The terminal needs JavaScript. The catalog below doesn't.</pre>
+        </div>
+        <div class="scan" aria-hidden="true"></div>
+      </div>
+      <div class="plate">
+        <span>COBOLVERSE DATA PROCESSING · DISPLAY STATION · MODEL 2 · 80 × 24</span>
+        <span class="led" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+  <nav class="pf" id="pf" aria-label="Terminal keys">
+    <button data-key="F1">F1 Help</button>
+    <button data-key="F3">F3 Exit</button>
+    <button data-key="F7">F7 Up</button>
+    <button data-key="F8">F8 Down</button>
+    <button data-key="F10">F10 Jobs</button>
+    <button data-key="Enter" class="enter">Enter</button>
+  </nav>
+  <p class="hint">Type an option and press <kbd>Enter</kbd>, or click a line. <kbd>F3</kbd> or <kbd>Esc</kbd> goes back.</p>
+</header>
+
+<main>
+<section class="intro">
+  <h1>cobolverse</h1>
+  <p class="lede">Compilers for a @@AGE@@-year-old language, written in COBOL, Rust and Python,
+  and the fuzzers, tests and benchmarks that make them all agree.</p>
+  <p>A C compiler that emits COBOL and runs DOOM. A COBOL compiler in COBOL that compiles itself.
+  One in Rust, one that turns COBOL into Rust, and a fuzzer that writes random programs
+  until two of them disagree. GnuCOBOL is the answer key, and every bug goes to the compiler that owns it,
+  with a minimal repro.</p>
+  <ul class="totals">
+    <li><b>@@REPOS@@</b> projects</li>
+    <li><b>@@COMMITS@@</b> commits</li>
+    <li><b>@@KB@@ KB</b> of source</li>
+    <li><b>@@GREEN@@ of @@REPOS@@</b> CI runs green</li>
+  </ul>
+</section>
+
+<section class="printout" id="catalog">
+  <div class="tractor" aria-hidden="true"></div>
+  <div class="paper">
+    <p class="banner-line" aria-hidden="true">J E S 2   J O B   L O G  --  S Y S T E M   C B L V  --  N O D E   G I T H U B</p>
+    <h2>The catalog</h2>
+    <p class="sub">One job per project. RC is the last CI run on the default branch: 00 is green, 08 is red.</p>
+    <ol class="jobs">
+@@DECK@@
+    </ol>
+  </div>
+  <div class="tractor" aria-hidden="true"></div>
+</section>
+
+<section class="flow" id="how">
+  <h2>How it fits together</h2>
+<pre class="chart" aria-label="cobsmith grew into crustsmith, which writes random COBOL programs for the test bed: ferrobol, cobol2rust, gcobol, and GnuCOBOL as the answer key. A difference is a bug, filed with a repro. cobfront parses for crustsmith and the compilers. cutlass runs unit tests and cobol-bench times programs on the same bed. cobolc emits COBOL for GnuCOBOL, ourobol bootstraps on GnuCOBOL and gcobol, and couple-relay is built with gcobol.">
+ cobsmith ──── grew into ───> crustsmith ──── random programs ───┐
+                                  ▲                              │
+ cobfront ──── parses for ────────┤                              │
+    │                             │                              ▼
+    └──────────── parses for ─────┴───> ┌────────────────────────────────────────┐
+                                        │              THE TEST BED              │
+ cutlass ────── unit tests ───────────> │   ferrobol     cobol2rust     gcobol   ├──> a bug, filed
+ cobol-bench ──── timings ────────────> │   GnuCOBOL: the answer key             │    with a repro
+                                        └──────▲──────────────▲────────────▲─────┘
+ cobolc ────── emits COBOL for GnuCOBOL ───────┘              │            │
+ ourobol ───── compiles itself on GnuCOBOL and gcobol ────────┘            │
+ couple-relay ──── built with gcobol ──────────────────────────────────────┘
+</pre>
+  <p>Every tool here checks another. crustsmith's <code>--compat</code> profiles shape programs to what each compiler accepts,
+  so a difference is a bug and not a missing feature. Upstream, the same work goes into GCC's COBOL front end, gcobol.</p>
+</section>
+</main>
+
+<footer>
+  <p>This page and the picture on <a href="https://github.com/cobolverse">github.com/cobolverse</a> were written on @@DATE@@ at @@TIME@@ UTC
+  by <a href="https://github.com/cobolverse/cobolverse.github.io/blob/main/src/cobolverse.cbl">cobolverse.cbl</a>, a COBOL program, from
+  <a href="https://github.com/cobolverse/cobolverse.github.io/blob/main/data/projects.dat">one line per project</a> and the GitHub API.
+  Font: <a href="https://github.com/rbanffy/3270font">3270</a> (SIL OFL). Also: <a href="https://iladin.github.io/Awesome-COBOL/">Awesome COBOL</a>, the list of everyone else's.</p>
+  <p class="stop"><code>STOP RUN.</code></p>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

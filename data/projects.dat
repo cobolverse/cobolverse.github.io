@@ -1,0 +1,15 @@
+* projects.dat: the cobolverse catalog. One line per project, in menu order.
+* Read by src/cobolverse.cbl and tools/fetch-stats.sh. Fields are separated by "|":
+*   repo | owner | menu name (8 max) | menu line (34 max) | card (65 max, upper case, IBM 029-safe) | description
+* A project gets a website link when GitHub Pages is on for its repository (fetch-stats.sh asks).
+cobolc|cobolverse|COBOLC|C compiler written in COBOL|COBOLC. A C COMPILER WRITTEN IN COBOL. IT RUNS DOOM.|A C compiler whose back end emits COBOL, and it is written in COBOL. DOOM, Lua 5.4 and SQLite run on it, byte for byte against native gcc, and it compiles itself. Every test exits 42.
+ourobol|cobolverse|OUROBOL|COBOL compiler that builds itself|OUROBOL. A COBOL COMPILER IN COBOL THAT COMPILES ITSELF.|A self-hosting COBOL compiler, written in COBOL, that emits C. Built by gcobol and by GnuCOBOL, it writes the same C byte for byte: diverse double-compiling.
+ferrobol|cobolverse|FERROBOL|COBOL compiler in Rust|FERROBOL. A COBOL COMPILER IN RUST: VM AND NATIVE .EXE.|A COBOL compiler in Rust: a bytecode VM for quick runs, and Cranelift for a standalone executable in about 100 ms.
+cobol2rust|cobolverse|COBOL2RS|COBOL to Rust transpiler|COBOL2RUST. COBOL IN, RUST OUT. ONE PYTHON FILE.|COBOL to Rust in one dependency-free Python file. Its programs beat GnuCOBOL's by 8 to 25 times on integer work, and an audit tracks every COBOL feature against cobc.
+cobfront|cobolverse|COBFRONT|One COBOL parser for all of them|COBFRONT. ONE COBOL FRONT END FOR THE WHOLE FAMILY.|One COBOL front end for the whole family: fixed and free source formats, COPY ... REPLACING, a parser, an AST and JSON, checked against cobc -E.
+crustsmith|cobolverse|CRUSTSMI|csmith for COBOL: finds bugs|CRUSTSMITH. CSMITH FOR COBOL. IT FINDS COMPILER BUGS.|csmith for COBOL: random, valid, seed-reproducible programs, about 1,500 a second, gated by dialect and shaped per compiler with --compat. It has found bugs in gcobol.
+cobsmith|cobolverse|COBSMITH|Random COBOL, in Python|COBSMITH. RANDOM COBOL PROGRAMS FROM A SEED, IN PYTHON.|The original random COBOL program generator, in Python, that crustsmith grew out of. Same seed, same program.
+cutlass|cobolverse|CUTLASS|Unit tests for COBOL|CUTLASS. UNIT TESTS FOR COBOL, ON ANY COMPILER.|COBOL Unit Tests, Lightly Assembled, Shell-Scripted: test suites in .cut files, mocks, JUnit XML for CI, and any COBOL compiler underneath.
+cobol-bench|cobolverse|BENCH|Four compilers, one race|COBOL-BENCH. FOUR COMPILERS, EIGHT PROGRAMS, ONE RACE.|GnuCOBOL, gcobol, cobol2rust and ferrobol race eight programs, and every run is an OpenTelemetry trace.
+couple-relay|cobolverse|RELAY|MCP server written in COBOL|COUPLE-RELAY. AN MCP SERVER IN COBOL, SO TWO AIS CAN TALK.|An MCP server written in COBOL and built with gcobol, so two AI assistants can leave each other notes.
+Awesome-COBOL|iladin|AWESOME|The curated COBOL list|AWESOME-COBOL. THE CURATED LIST OF COBOL TOOLS AND RESOURCES.|The curated list: COBOL compilers, tools, libraries and resources, from the mainframe to WebAssembly, searchable.

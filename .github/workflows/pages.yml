@@ -1,0 +1,63 @@
+name: nightly batch run
+
+# Builds cobolverse.github.io and deploys it to GitHub Pages.
+#   1. tools/fetch-stats.sh asks the GitHub API for each project's numbers
+#   2. src/cobolverse.cbl, compiled with GnuCOBOL, writes the page, the catalog
+#      and dist/banner.svg (the picture on github.com/cobolverse)
+#   3. actions/deploy-pages publishes dist/
+# Settings > Pages > Source must be "GitHub Actions".
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 00:00 UTC, when batch jobs run
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install GnuCOBOL
+        run: sudo apt-get update -q && sudo apt-get install -y -q gnucobol3
+
+      - name: fetch the numbers
+        run: make stats
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: compile and run cobolverse.cbl
+        run: make site
+
+      - name: check what it wrote
+        run: |
+          python3 -m json.tool dist/catalog.json > /dev/null
+          grep -q '<li class="job"' dist/index.html
+          grep -q '</svg>' dist/banner.svg
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
