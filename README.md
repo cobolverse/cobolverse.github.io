@@ -48,6 +48,7 @@ site/index.html.in ────────────────────�
 | `cob/`, `js/`, `css/` | The worlds, how they are drawn, the coding form, the organ, and the 3270 (`js/terminal.js`, no dependencies). |
 | `key/`, `img/` | GnuCOBOL's answer key, and the stills shown while a GPU is compiling (and to browsers without WebGL 2). |
 | `tools/fetch-stats.sh` | Stars, commits, last push, language, last CI run and whether Pages is on, per repository. |
+| `js/agreement.js` | The compiler agreement board ("Do they agree?"). It reads `/crustsmith/agreement.json`, which [crustsmith's nightly cross-tool run](https://github.com/cobolverse/crustsmith/blob/main/.github/workflows/cross-tool.yml) writes and crustsmith's Pages site serves on this same host. |
 | `vendor/cobgl` | The compiler, as a submodule pinned to a commit, so the page only changes when the pin does. |
 
 ## How do we know it's right?

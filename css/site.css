@@ -118,6 +118,33 @@ code { font: .84em/1.3 "Plex Mono", monospace; white-space: nowrap; }
 figcaption { font-size: 1.1rem; padding-top: .35rem; }
 #verdict { margin-top: 1.1rem; min-height: 5.6rem; max-width: 44rem; }
 
+/* the compiler agreement board (js/agreement.js) */
+.quiet { opacity: .78; font-size: .92em; }
+#board { overflow-x: auto; }
+#board + p { margin-top: 1.4rem; }
+#board table { width: 100%; max-width: none; font-variant-numeric: lining-nums tabular-nums; }
+#board th, #board td { padding-right: 1.2rem; vertical-align: middle; }
+#board td.n { text-align: right; }
+#board th.n { text-align: right; }
+#board .name { font-weight: 600; white-space: nowrap; }
+#board .ref { display: block; font-size: .8em; opacity: .7; font-weight: 400; }
+.meter { position: relative; width: 9rem; height: .7rem; background: rgb(236 219 169 / .16); border-radius: 0 4px 4px 0; }
+.meter span { position: absolute; inset: 0 auto 0 0; background: var(--stock); border-radius: 0 4px 4px 0; }
+.spark { display: block; overflow: visible; }
+.spark path { fill: none; stroke: var(--stock); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.spark circle { fill: var(--stock); }
+.spark .hit { fill: transparent; }
+.spark .hit:hover + circle, .spark .hit:focus + circle { r: 4; }
+#board .bugs { margin: .2rem 0 0; padding: 0; list-style: none; font-size: .85em; }
+#board .bugs li { margin: .15rem 0; }
+#board .stamp { margin-top: .4rem; max-width: none; }
+@media (max-width: 44rem) {
+  #board .wide, #board .ref { display: none; }
+  #board th, #board td { padding-right: .7rem; }
+  #board .name { white-space: normal; }
+  .meter { width: 3.6rem; }
+}
+
 /* the coding form */
 #form { position: fixed; z-index: 4; inset: 0 0 0 auto; width: min(46vw, 50rem); display: flex; flex-direction: column; background: #f1f4e6; color: #1d2a3d; color-scheme: light; box-shadow: 0 0 3rem rgb(0 0 0 / .5); }
 #form[hidden] { display: none; }
