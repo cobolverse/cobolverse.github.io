@@ -1,0 +1,28 @@
+* topics.dat: GitHub topics for each repository, read by tools/repo-metadata.sh.
+* repo | topics, comma-separated. Every repository also gets "cobol" and "cobolverse" first.
+cobolc|c-compiler,llvm,compiler,doom,sqlite,lua,gnucobol,esoteric
+ourobol|compiler,self-hosting,bootstrapping,diverse-double-compiling,gnucobol,gcobol,c
+ferrobol|compiler,rust,cranelift,bytecode,virtual-machine,windows,x86-64
+cobol2rust|transpiler,rust,python,compiler,gnucobol,source-to-source
+crustsmith|fuzzing,csmith,compiler-testing,random-program-generation,rust,gnucobol,gcobol,testing
+cobgl|compiler,glsl,webgl,gpu,shaders,javascript,browser
+cobolpp|transpiler,goroutines,channels,concurrency,pattern-matching,language-extension,gnucobol
+cobfront|parser,ast,preprocessor,copybook,rust,compiler-frontend
+cobls|language-server,lsp,vscode-extension,copybook,editor-tooling
+cobredef|static-analysis,linter,redefines,copybook,bug-finding
+cobprune|refactoring,dead-code-elimination,static-analysis,copybook,legacy-code
+cobcov|code-coverage,lcov,cobertura,testing,gnucobol,badge
+cobrewind|debugger,time-travel-debugging,record-replay,gnucobol,developer-tools
+cobsmith|fuzzing,random-program-generation,compiler-testing,python,gnucobol,testing
+cobreduce|test-case-reduction,creduce,delta-debugging,fuzzing,compiler-testing
+cutlass|unit-testing,testing,test-framework,junit,mocking,gnucobol,ci
+cobol-bench|benchmark,performance,opentelemetry,gnucobol,gcobol,compilers
+cobol-in-the-wild|compatibility,compilers,gnucobol,gcobol,corpus,legacy-code
+cobpkg|package-manager,dependency-management,lockfile,copybook,build-tool
+cobstd|standard-library,json,regex,hashmap,strings,dates
+kafkafh|kafka,apache-kafka,file-handler,webassembly,gnucobol,mainframe
+punchcard|github-actions,actions,ci,automation,gnucobol
+couple-relay|mcp,mcp-server,model-context-protocol,ai,gcobol,json-rpc
+cobweb|playground,webassembly,browser,punched-cards,ibm-029,retro
+gcobol-docker|gcobol,gcc,docker,devcontainer,almalinux,container
+cobolverse.github.io|github-pages,webgl,3270,mainframe,gnucobol
