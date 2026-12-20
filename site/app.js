@@ -18,6 +18,8 @@
   let panel = "logon";     // which panel is up
   let current = null;      // the project on the BROWSE panel
   let sel = -1;            // highlighted line on MENU and JOBS
+  let top = 0;             // first project shown on MENU and JOBS (they page, 12 and 13 at a time)
+  const MENU_PAGE = 12, JOBS_PAGE = 13;
   let hot = [];            // the selectable lines on the panel
   let input = null;        // the panel's input field
   let message = null;      // [text, colour] for the message line
@@ -191,24 +193,28 @@
       [5, 2, "Opt  Project   What it is", "G"],
       [5, 54, "Commits    Last CI", "G"],
     ];
-    cat.projects.forEach((p, i) => {
-      const r = 6 + i;
+    const n = cat.projects.length;
+    top = Math.max(0, Math.min(top, n - 1));
+    top -= top % MENU_PAGE;
+    const page = cat.projects.slice(top, top + MENU_PAGE);
+    f.push([3, 62, `${top + 1}-${top + page.length} of ${n}`, "W"]);
+    page.forEach((p, k) => {
+      const i = top + k;
       const text = `${lpad(opts[i], 2)}   ${pad(p.name, 8)}  ${pad(p.menu, 34)}  ${lpad(num(p.commits), 7)}    RC ${p.rc}`;
-      f.push([r, 2, text, "T", { go: () => go(p.repo) }]);
+      f.push([6 + k, 2, text, "T", { go: () => go(p.repo) }]);
     });
-    const r = 6 + cat.projects.length + 1;
     f.push(
-      [r, 2, " J   JOBS      Tonight's batch run, one job per project", "T", { go: () => go("jobs") }],
-      [r + 1, 2, " H   HELP      How the projects fit together", "T", { go: () => go("help") }],
+      [18, 2, " J   JOBS      Tonight's batch run, one job per project", "T", { go: () => go("jobs") }],
+      [19, 2, " H   HELP      How the projects fit together", "T", { go: () => go("help") }],
       [20, 2, "Option ===>", "G"],
       [20, 14, "", "T", { input: 40, label: "Option. Type a number, a letter or a project name and press Enter." }],
       ...msgLine(),
-      pfLine("F1=Help   F3=Exit   F7=Up   F8=Down   F10=Jobs   Enter=Select"),
+      pfLine(`F1=Help   F3=Exit   F7=Backward   F8=Forward   F10=Jobs   ${n > MENU_PAGE ? "(page " + (top / MENU_PAGE + 1) + " of " + Math.ceil(n / MENU_PAGE) + ")" : ""}`),
     );
     paint(f);
     // recolour each project's return code: G, R or Y
-    hot.forEach((el, i) => {
-      const p = cat.projects[i];
+    hot.forEach((el, k) => {
+      const p = k < page.length ? cat.projects[top + k] : null;
       if (!p) return;
       const head = el.textContent.slice(0, -2);
       el.textContent = head;
@@ -261,23 +267,27 @@
     panel = "jobs";
     const f = [
       [1, 2, "SDSF STATUS DISPLAY ALL CLASSES", "W"],
-      [1, 55, `LINE 1-${cat.projects.length} (${cat.projects.length})`, "W"],
+      [1, 55, `LINE ${top - top % JOBS_PAGE + 1}-${Math.min(top - top % JOBS_PAGE + JOBS_PAGE, cat.projects.length)} (${cat.projects.length})`, "W"],
       [2, 2, "COMMAND INPUT ===>", "G"],
       [2, 21, "", "T", { input: 30, label: "Command. Type a job name and press Enter." }],
       [2, 62, "SCROLL ===> CSR", "G"],
       [4, 2, "NP   JOBNAME  JOBID    OWNER     LANG        COMMITS  SOURCE KB  LAST PUSH   RC", "W"],
     ];
-    cat.projects.forEach((p, i) => {
+    const n = cat.projects.length;
+    top = Math.max(0, Math.min(top, n - 1));
+    top -= top % JOBS_PAGE;
+    cat.projects.slice(top, top + JOBS_PAGE).forEach((p, k) => {
+      const i = top + k;
       const id = "JOB" + String(i + 1).padStart(5, "0");
       const text = `     ${pad(p.name, 8)} ${id} ${pad(p.owner.toUpperCase(), 8)}  ${pad(p.language.toUpperCase(), 10)} ${lpad(num(p.commits), 8)} ${lpad(num(p.kb), 10)}  ${pad(p.pushed, 10)}  ${p.rc}`;
-      f.push([5 + i, 2, text, "T", { go: () => go(p.repo) }]);
+      f.push([5 + k, 2, text, "T", { go: () => go(p.repo) }]);
     });
     const green = cat.projects.filter((p) => p.rc === "00").length;
     f.push(
-      [7 + cat.projects.length, 2, `${green} of ${cat.projects.length} jobs ended RC 00. ${num(cat.commits)} commits, ${num(cat.kb)} KB of source.`, "G"],
-      [8 + cat.projects.length, 2, `Catalog written ${cat.generated.replace("T", " ").replace("Z", " UTC")} by COBOLVERSE.CBL.`, "G"],
+      [19, 2, `${green} of ${cat.projects.length} jobs ended RC 00. ${num(cat.commits)} commits, ${num(cat.kb)} KB of source.`, "G"],
+      [20, 2, `Catalog written ${cat.generated.replace("T", " ").replace("Z", " UTC")} by COBOLVERSE.CBL.`, "G"],
       ...msgLine(),
-      pfLine("F3=Exit   F7=Up   F8=Down   Enter=Browse the job"),
+      pfLine("F3=Exit   F7=Backward   F8=Forward   Enter=Browse the job"),
     );
     paint(f);
   }
@@ -286,22 +296,21 @@
     panel = "help";
     const lines = [
       ["COBOLVERSE TUTORIAL", "W", 31],
+      ["Open-source COBOL tools that check each other's work.", "G"],
       ["", "G"],
-      ["Cobolverse is a family of open-source COBOL tools that check each other.", "G"],
-      ["", "G"],
-      ["  COMPILERS  cobolc     C in, COBOL out, written in COBOL. DOOM runs on it.", "T"],
-      ["             ourobol    COBOL in COBOL. It compiles itself on two compilers.", "T"],
-      ["             ferrobol   COBOL in Rust: a VM, or a native executable.", "T"],
-      ["             cobol2rust COBOL to Rust, in one Python file.", "T"],
-      ["  FRONT END  cobfront   One parser, COPY and REPLACING for all of them.", "T"],
-      ["  FUZZERS    crustsmith Random, valid COBOL from a seed, shaped per compiler.", "T"],
-      ["             cobsmith   The Python original.", "T"],
-      ["  TESTS      cutlass    Unit tests for COBOL. cobol-bench: the race.", "T"],
-      ["  ELSEWHERE  couple-relay, an MCP server in COBOL; Awesome-COBOL, the list.", "T"],
+      ["  COMPILERS  cobolc (C to COBOL, in COBOL), ourobol (self-hosting),", "T"],
+      ["             ferrobol (Rust), cobol2rust, cobgl (your GPU), cobolpp", "T"],
+      ["  FRONT END  cobfront, the parser the others share; cobls, the editor's", "T"],
+      ["             language server; cobredef, cobprune: static checks", "T"],
+      ["  RUNNING    cobcov (coverage), cobrewind (step backward), cutlass (tests)", "T"],
+      ["  FUZZING    crustsmith and cobsmith write random programs; cobreduce", "T"],
+      ["             shrinks a failure; cobol-bench and cobol-in-the-wild measure", "T"],
+      ["  LIBRARIES  cobpkg (packages), cobstd (strings, JSON, maps), kafkafh", "T"],
+      ["  ELSEWHERE  punchcard (Actions steps), couple-relay (MCP), cobweb, gcobol", "T"],
       ["", "G"],
       ["The loop: crustsmith writes a program, GnuCOBOL runs it for the answer,", "Y"],
       ["and every other compiler must print the same thing. When one doesn't,", "Y"],
-      ["the bug goes to its repository with a minimal repro.", "Y"],
+      ["cobreduce shrinks it and the bug goes to the repository that owns it.", "Y"],
     ];
     const f = [[1, 2, "Tutorial", "W"], [2, 2, RULE, "B"]];
     lines.forEach(([t, c, col], i) => f.push([3 + i, col || 3, t, c]));
@@ -345,6 +354,7 @@
     const h = decodeURIComponent(location.hash.slice(1));
     const p = cat.projects.find((q) => q.repo === h);
     sel = -1;
+    if (p) top = cat.projects.indexOf(p); // so F3 goes back to the page it was on
     if (p) browse(p);
     else if (h === "menu") menu();
     else if (h === "jobs") jobs();
@@ -414,7 +424,18 @@
           const j = (i + d + cat.projects.length) % cat.projects.length;
           return go(cat.projects[j].repo);
         }
-        if (n) { sel = (sel + d + n) % n; if (sel < 0) sel = d > 0 ? 0 : n - 1; mark(); }
+        if (panel === "menu" || panel === "jobs") {
+          const size = panel === "menu" ? MENU_PAGE : JOBS_PAGE;
+          const next = top + d * size;
+          if (next < 0 || next >= cat.projects.length) return;
+          top = next; sel = -1;
+          return panel === "menu" ? menu() : jobs();
+        }
+        return;
+      }
+      case "UP": case "DOWN": {
+        const d = name === "UP" ? -1 : 1;
+        if (n) { sel = sel < 0 ? (d > 0 ? 0 : n - 1) : (sel + d + n) % n; mark(); hot[sel].focus({ preventScroll: true }); }
         return;
       }
     }
@@ -422,7 +443,7 @@
   // F keys work anywhere on the page (only the ones the terminal uses: F5 still
   // reloads). Enter, Esc and the arrows only while the terminal has the focus.
   const FKEYS = new Set(["F1", "F3", "F7", "F8", "F10", "F12"]);
-  const KEYS = { Escape: "F3", PageUp: "F7", PageDown: "F8", ArrowUp: "F7", ArrowDown: "F8" };
+  const KEYS = { Escape: "F3", PageUp: "F7", PageDown: "F8", ArrowUp: "UP", ArrowDown: "DOWN" };
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const el = document.activeElement;

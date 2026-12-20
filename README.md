@@ -28,8 +28,8 @@ make serve                    # http://localhost:8000
 ## Add a project
 
 1. One line in `data/projects.dat`. The program checks the field lengths and stops with RC 12 if one is too long.
-2. Five lines in `art/banner.scr` for its row in the application menu (`@@Mnn@@` and `@@Rnn@@` are its commits and
-   return code, where nn is its line number in the catalog).
+2. If it belongs in the first 12, five lines in `art/banner.scr` for its row in the banner's menu (`@@Mnn@@` and
+   `@@Rnn@@` are its commits and return code, where nn is its line number in the catalog). The site pages through all of them.
 3. Link it from the organisation README in `cobolverse/.github`.
 
 The terminal: type an option number, a project name, `J` (jobs), `H` (help) or `X` (log off). F3 or Esc goes back,

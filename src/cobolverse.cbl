@@ -353,6 +353,14 @@ SET-TOKENS.
     MOVE WS-TOT-KB TO WS-NC
     MOVE FUNCTION TRIM(WS-NC) TO WS-KVAL
     PERFORM ADD-TOKEN
+    *> the banner's menu shows 12 projects, like page 1 of the site's menu
+    MOVE "MORE" TO WS-KN
+    MOVE 0 TO WS-NC
+    IF WS-PCOUNT > 12
+        COMPUTE WS-NC = WS-PCOUNT - 12
+    END-IF
+    MOVE FUNCTION TRIM(WS-NC) TO WS-KVAL
+    PERFORM ADD-TOKEN
     *> per project: Mnn, commits right-aligned in 7; Rnn, the CI run as a
     *> return code. A green run is 00, a red one 08, no run at all FL.
     PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-PCOUNT

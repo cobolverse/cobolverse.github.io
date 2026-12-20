@@ -8,7 +8,8 @@
 *         W wait: the text is a pause in milliseconds before the typing goes on
 *   8     a bar, so the text below can start with spaces
 *   9-    the text. @@NAME@@ is replaced by a live number (SET-TOKENS); @@Mnn@@ and @@Rnn@@ are
-*         project nn's commits and CI return code, nn in data/projects.dat order.
+*         project nn's commits and CI return code, nn in data/projects.dat order. The menu
+*         shows the first 12 projects, like page 1 of the site's menu; @@MORE@@ counts the rest.
 *
 * Scene 1: the VTAM logon screen, where every session on the network starts.
 10102WS|COBOLVERSE NETWORK SOLICITOR
@@ -67,43 +68,48 @@
 20954WS|@@M04@@
 20965TS|RC @@R04@@
 21002WS| 5
-21007TS|COBFRONT
-21017GS|One COBOL parser for all of them
+21007TS|CRUSTSMI
+21017GS|csmith for COBOL: finds bugs
 21054WS|@@M05@@
 21065TS|RC @@R05@@
 21102WS| 6
-21107TS|CRUSTSMI
-21117GS|csmith for COBOL: finds bugs
+21107TS|COBGL
+21117GS|COBOL compiler for your GPU
 21154WS|@@M06@@
 21165TS|RC @@R06@@
 21202WS| 7
-21207TS|COBSMITH
-21217GS|Random COBOL, in Python
+21207TS|COBOLPP
+21217GS|COBOL++: goroutines for COBOL
 21254WS|@@M07@@
 21265TS|RC @@R07@@
 21302WS| 8
-21307TS|CUTLASS
-21317GS|Unit tests for COBOL
+21307TS|COBFRONT
+21317GS|One COBOL parser for all of them
 21354WS|@@M08@@
 21365TS|RC @@R08@@
 21402WS| 9
-21407TS|BENCH
-21417GS|Four compilers, one race
+21407TS|COBLS
+21417GS|COBOL language server
 21454WS|@@M09@@
 21465TS|RC @@R09@@
 21502WS|10
-21507TS|RELAY
-21517GS|MCP server written in COBOL
+21507TS|COBREDEF
+21517GS|REDEFINES checker
 21554WS|@@M10@@
 21565TS|RC @@R10@@
-21602WS| A
-21607TS|AWESOME
-21617GS|The curated COBOL list
+21602WS|11
+21607TS|COBPRUNE
+21617GS|Removes unused data items safely
 21654WS|@@M11@@
 21665TS|RC @@R11@@
-21802GS|Option ===>
-21814TC|
-22002WS|Pick a project at cobolverse.github.io, the live version of this screen.
+21702WS|12
+21707TS|COBCOV
+21717GS|Code coverage for COBOL
+21754WS|@@M12@@
+21765TS|RC @@R12@@
+21807YS|+ @@MORE@@ more on the next pages. Log on at cobolverse.github.io to see them.
+22002GS|Option ===>
+22014TC|
 22302BS|F1=Help   F3=Exit   F7=Backward   F8=Forward   F10=Actions   F12=Cancel
 *
 * The operator information area, in every scene.

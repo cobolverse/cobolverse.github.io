@@ -55,7 +55,7 @@
   <h1>cobolverse</h1>
   <p class="lede">Compilers for a @@AGE@@-year-old language, written in COBOL, Rust and Python,
   and the fuzzers, tests and benchmarks that make them all agree.</p>
-  <p>A C compiler that emits COBOL and runs DOOM. A COBOL compiler in COBOL that compiles itself.
+  <p>A C compiler that emits COBOL and runs DOOM. A COBOL compiler in COBOL that compiles itself, and one that compiles COBOL for your GPU. A language server, a coverage tool, a time-travel debugger, a package manager and a standard library.
   One in Rust, one that turns COBOL into Rust, and a fuzzer that writes random programs
   until two of them disagree. GnuCOBOL is the answer key, and every bug goes to the compiler that owns it,
   with a minimal repro.</p>
@@ -89,8 +89,8 @@
     │                             │                              ▼
     └──────────── parses for ─────┴───> ┌────────────────────────────────────────┐
                                         │              THE TEST BED              │
- cutlass ────── unit tests ───────────> │   ferrobol     cobol2rust     gcobol   ├──> a bug, filed
- cobol-bench ──── timings ────────────> │   GnuCOBOL: the answer key             │    with a repro
+ cutlass ────── unit tests ───────────> │   ferrobol     cobol2rust     gcobol   ├──> a bug: cobreduce
+ cobol-bench ──── timings ────────────> │   GnuCOBOL: the answer key             │    shrinks it, filed
                                         └──────▲──────────────▲────────────▲─────┘
  cobolc ────── emits COBOL for GnuCOBOL ───────┘              │            │
  ourobol ───── compiles itself on GnuCOBOL and gcobol ────────┘            │
