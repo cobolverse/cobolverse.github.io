@@ -2,7 +2,7 @@ name: nightly batch run
 
 # Builds cobolverse.github.io and deploys it to GitHub Pages.
 #   1. tools/fetch-stats.sh asks the GitHub API for each project's numbers
-#   2. src/cobolverse.cbl, compiled with GnuCOBOL, writes the page, the catalog
+#   2. src/cobolverse.cbl, compiled with GnuCOBOL, writes the page's words, the catalog
 #      and dist/banner.svg (the picture on github.com/cobolverse)
 #   3. actions/deploy-pages publishes dist/
 # Settings > Pages > Source must be "GitHub Actions".
@@ -26,6 +26,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true      # vendor/cobgl, the compiler the page runs in your browser
 
       - name: install GnuCOBOL
         run: sudo apt-get update -q && sudo apt-get install -y -q gnucobol3
@@ -42,6 +44,9 @@ jobs:
         run: |
           python3 -m json.tool dist/catalog.json > /dev/null
           grep -q '<li class="job"' dist/index.html
+          grep -q 'id="cobolverse" class="world"' dist/index.html
+          test -f dist/vendor/cobgl/src/cobgl.js
+          for w in NAVE SERPENT SEA PATIO FERRO CRUST LOOM DANDELION STREAM; do test -f dist/cob/$w.cob -a -f dist/key/$w.png; done
           grep -q '</svg>' dist/banner.svg
 
       - uses: actions/upload-pages-artifact@v3
