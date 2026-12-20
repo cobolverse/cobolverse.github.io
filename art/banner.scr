@@ -1,0 +1,118 @@
+* banner.scr: the 3270 screen at the top of github.com/cobolverse, 80 columns by 24 rows.
+* src/cobolverse.cbl turns each line into SVG (dist/banner.svg). Columns of this file:
+*   1     scene: 0 always shown, 1 the logon screen, 2 the application menu (it replaces scene 1)
+*   2-3   screen row, 01-25 (25 is the operator information area under the screen)
+*   4-5   screen column, 01-80
+*   6     colour, the 3270's seven: G green, B blue, R red, P pink, T turquoise, Y yellow, W white
+*   7     S shown when the scene starts, Q shown when the typing gets there, T typed, C cursor,
+*         W wait: the text is a pause in milliseconds before the typing goes on
+*   8     a bar, so the text below can start with spaces
+*   9-    the text. @@NAME@@ is replaced by a live number (SET-TOKENS); @@Mnn@@ and @@Rnn@@ are
+*         project nn's commits and CI return code, nn in data/projects.dat order. The menu
+*         shows the first 12 projects, like page 1 of the site's menu; @@MORE@@ counts the rest.
+*
+* Scene 1: the VTAM logon screen, where every session on the network starts.
+10102WS|COBOLVERSE NETWORK SOLICITOR
+10163TS|TERMINAL L42T3270
+10202BS|------------------------------------------------------------------------------
+10406TS|▄█▀▀▀▀ ▄█▀▀█▄ ██▀▀█▄ ▄█▀▀█▄ ██    
+10442GS|██  ██ ██▀▀▀▀ ██▀▀█▄ ▄█▀▀▀▀ ██▀▀▀▀
+10506TS|██     ██  ██ ██▄▄█▀ ██  ██ ██    
+10542GS|██  ██ ██▄▄▄  ██▄▄█▀ ▀█▄▄▄  ██▄▄▄ 
+10606TS|██     ██  ██ ██  ██ ██  ██ ██    
+10642GS|▀█▄▄█▀ ██     ██ ▀█▄     ██ ██    
+10706TS| ▀▀▀▀▀  ▀▀▀▀  ▀▀▀▀▀   ▀▀▀▀  ▀▀▀▀▀▀
+10742GS|  ▀▀   ▀▀▀▀▀▀ ▀▀  ▀▀ ▀▀▀▀▀  ▀▀▀▀▀▀
+10906WS|Compilers for a @@AGE@@-year-old language, in COBOL, Rust and Python,
+11006WS|and the fuzzers, tests and benchmarks that make them all agree.
+11206GS|Projects  . . . :
+11224TS|@@REPOS@@
+11306GS|Commits . . . . :
+11324TS|@@COMMITS@@
+11406GS|CI green  . . . :
+11424TS|@@GREEN@@ of @@REPOS@@
+11506GS|Source  . . . . :
+11524TS|@@KB@@ KB
+11606GS|System date . . :
+11624TS|@@DATE@@
+11806YS|Every tool here checks the others. GnuCOBOL is the answer key.
+12102GS|ENTER APPLICATION ===>
+10000GW|3800
+12125TT|COBOLVERSE
+12302WQ|IST663I LOGON TO COBOLVERSE ACCEPTED, SESSION IN PROGRESS
+*
+* Scene 2: the application menu, one option per project, tonight's numbers on the right.
+20103WS|Menu  Compilers  Fuzzers  Tests  Help
+20202BS|------------------------------------------------------------------------------
+20327WS|COBOLVERSE Application Menu
+20502GS|Opt  Project   What it is
+20554GS|Commits    Last CI
+20602WS| 1
+20607TS|COBOLC
+20617GS|C compiler written in COBOL
+20654WS|@@M01@@
+20665TS|RC @@R01@@
+20702WS| 2
+20707TS|OUROBOL
+20717GS|COBOL compiler that builds itself
+20754WS|@@M02@@
+20765TS|RC @@R02@@
+20802WS| 3
+20807TS|FERROBOL
+20817GS|COBOL compiler in Rust
+20854WS|@@M03@@
+20865TS|RC @@R03@@
+20902WS| 4
+20907TS|COBOL2RS
+20917GS|COBOL to Rust transpiler
+20954WS|@@M04@@
+20965TS|RC @@R04@@
+21002WS| 5
+21007TS|CRUSTSMI
+21017GS|csmith for COBOL: finds bugs
+21054WS|@@M05@@
+21065TS|RC @@R05@@
+21102WS| 6
+21107TS|COBGL
+21117GS|COBOL compiler for your GPU
+21154WS|@@M06@@
+21165TS|RC @@R06@@
+21202WS| 7
+21207TS|COBOLPP
+21217GS|COBOL++: goroutines for COBOL
+21254WS|@@M07@@
+21265TS|RC @@R07@@
+21302WS| 8
+21307TS|COBFRONT
+21317GS|One COBOL parser for all of them
+21354WS|@@M08@@
+21365TS|RC @@R08@@
+21402WS| 9
+21407TS|COBLS
+21417GS|COBOL language server
+21454WS|@@M09@@
+21465TS|RC @@R09@@
+21502WS|10
+21507TS|COBREDEF
+21517GS|REDEFINES checker
+21554WS|@@M10@@
+21565TS|RC @@R10@@
+21602WS|11
+21607TS|COBPRUNE
+21617GS|Removes unused data items safely
+21654WS|@@M11@@
+21665TS|RC @@R11@@
+21702WS|12
+21707TS|COBCOV
+21717GS|Code coverage for COBOL
+21754WS|@@M12@@
+21765TS|RC @@R12@@
+21807YS|+ @@MORE@@ more on the next pages. Log on at cobolverse.github.io to see them.
+22002GS|Option ===>
+22014TC|
+22302BS|F1=Help   F3=Exit   F7=Backward   F8=Forward   F10=Actions   F12=Cancel
+*
+* The operator information area, in every scene.
+02502BS|4A
+02506WS|COBOLVERSE
+02540BS|RENDERED BY COBOLVERSE.CBL @@TIME@@ UTC
