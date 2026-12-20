@@ -1,0 +1,26 @@
+# The cobolverse manuals: every public project's README and docs in one book,
+# served at https://cobolverse.github.io/docs/. tools/sync-docs.py copies this
+# file to build/book/ and writes build/book/src/; `make docs` runs mdbook on it.
+[book]
+title = "cobolverse manuals"
+authors = ["cobolverse"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "../../dist/docs"
+create-missing = false
+# The pages are copied from other repositories, so mdBook's {{#include}} and
+# friends stay off: a README can't pull files from the build machine into the site.
+use-default-preprocessors = false
+
+[output.html]
+site-url = "/docs/"
+default-theme = "light"
+preferred-dark-theme = "coal"
+git-repository-url = "https://github.com/cobolverse/cobolverse.github.io"
+no-section-label = true
+
+[output.html.search]
+enable = true
+limit-results = 30

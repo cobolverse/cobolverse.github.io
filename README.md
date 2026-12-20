@@ -21,6 +21,7 @@ NAVE.cob ───┤
 GitHub API ──fetch-stats.sh──▶ build/stats.dat ──cobolverse.cbl──▶ dist/index.html, catalog.json, banner.svg ──▶ Pages
 data/projects.dat ────────────────────────────────┘          ▲
 site/index.html.in ───────────────────────────────────────────┘
+data/projects.dat ──sync-docs.py──▶ build/book/ ──mdbook──▶ dist/docs/
 ```
 
 | Program | What it draws | For |
@@ -52,6 +53,12 @@ site/index.html.in ────────────────────�
 | `data/topics.dat`, `tools/repo-metadata.sh` | Each repository's GitHub topics; the script gives every repository the deck's description, its page as homepage, and those topics (dry run unless `--apply`). |
 | `tools/social.py`, `img/social/` | Each repository's social preview: its world, its name and its card, punched in 029 code. |
 | `vendor/cobgl` | The compiler, as a submodule pinned to a commit, so the page only changes when the pin does. |
+| `tools/sync-docs.py` | Copies each public project's `README.md`, `FEATURES.md`, `ROADMAP.md`, `CHANGELOG.md`, `docs/**/*.md` and folder READMEs into `build/book/`, with links rewritten to work off GitHub. |
+| `docs/` | The book's `book.toml` and its front page, `intro.md`. |
+The manuals at [cobolverse.github.io/docs/](https://cobolverse.github.io/docs/) are every public project's README and
+docs in one searchable [mdBook](https://rust-lang.github.io/mdBook/), copied from each repository on every build. A
+private repository never gets in: each one is cloned with no credentials, and in Actions the API is asked as well.
+
 
 ## How do we know it's right?
 
@@ -72,6 +79,7 @@ here too. It also caught a random-number hash that came out differently in binar
 git clone --recurse-submodules https://github.com/cobolverse/cobolverse.github.io
 sudo apt install gnucobol3              # GnuCOBOL 3.x
 make stats                              # needs gh; OFFLINE=1 make stats writes zeros
+make docs                               # needs mdbook 0.4: the manuals in dist/docs/
 make serve                              # http://localhost:8000
 ```
 
@@ -104,6 +112,8 @@ comment counts: the cloth is the text. `NAVE` is the only world with words in it
 `tools/deck.mjs` punches the same title for the key.
 
 Links you can share: `?punch=ADA` puts a name in the great window, `?seed=42` picks a planet.
+
+Its README and docs reach the manuals on the next build by themselves, as long as the repository is public.
 
 The terminal: type an option number, a project name, `J` (jobs), `H` (help) or `X` (log off). F3 or Esc goes back,
 F7 and F8 move. It takes the keys only while it is on screen.

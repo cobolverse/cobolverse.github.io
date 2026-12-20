@@ -57,6 +57,7 @@
         <input id="name" maxlength="13" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COBOLVERSE">
         <button class="key">Punch it</button>
       </form>
+      <p class="manuals"><a href="docs/">Read the manuals</a>: every project's README and docs in one searchable book.</p>
     </div>
     <a class="onward" href="#ourobol" aria-label="Scroll down to the next world, Ourobol"><span>Scroll down</span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M3 3l9 8 9-8"/></svg></a>
   </section>

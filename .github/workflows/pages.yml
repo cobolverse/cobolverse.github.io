@@ -4,7 +4,9 @@ name: nightly batch run
 #   1. tools/fetch-stats.sh asks the GitHub API for each project's numbers
 #   2. src/cobolverse.cbl, compiled with GnuCOBOL, writes the page's words, the catalog
 #      and dist/banner.svg (the picture on github.com/cobolverse)
-#   3. actions/deploy-pages publishes dist/
+#   3. tools/sync-docs.py copies every public project's README and docs into an
+#      mdBook, which mdbook builds into dist/docs (cobolverse.github.io/docs/)
+#   4. actions/deploy-pages publishes dist/
 # Settings > Pages > Source must be "GitHub Actions".
 on:
   schedule:
@@ -28,6 +30,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: true      # vendor/cobgl, the compiler the page runs in your browser
+          # sync-docs.py clones the other projects with no credentials, so only
+          # public repositories can reach the site. Keep the token out of git.
+          persist-credentials: false
 
       - name: install GnuCOBOL
         run: sudo apt-get update -q && sudo apt-get install -y -q gnucobol3
@@ -40,6 +45,16 @@ jobs:
       - name: compile and run cobolverse.cbl
         run: make site
 
+      - name: install mdBook
+        uses: taiki-e/install-action@v2
+        with:
+          tool: mdbook@0.4
+
+      - name: gather the manuals and build the book
+        run: make docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: check what it wrote
         run: |
           python3 -m json.tool dist/catalog.json > /dev/null
@@ -49,6 +64,9 @@ jobs:
           for w in NAVE SERPENT SEA PATIO FERRO CRUST LOOM DANDELION STREAM; do test -f dist/cob/$w.cob -a -f dist/key/$w.png; done
           grep -q '</svg>' dist/banner.svg
           grep -q 'id="agreement"' dist/index.html && test -f dist/js/agreement.js   # the board; its numbers come from /crustsmith/agreement.json
+          test -s dist/docs/index.html
+          test -s dist/docs/cobolc/index.html
+          test -s dist/docs/searchindex.js
 
       - uses: actions/upload-pages-artifact@v3
         with:
