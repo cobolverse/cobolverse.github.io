@@ -5,7 +5,7 @@ import { compile } from '../vendor/cobgl/src/cobgl.js';
 import { punch } from './keypunch.js';
 import { cleanTitle } from './punchtype.js';
 
-const PROGRAMS = ['NAVE', 'SERPENT', 'SEA', 'PATIO', 'FERRO', 'CRUST', 'LOOM', 'DANDELION', 'STREAM', 'SCRATCH', 'CHANGE', 'SHRINK', 'BLUR', 'GRADE', 'VERTEX', 'ORGAN'];
+const PROGRAMS = ['NAVE', 'SERPENT', 'SEA', 'PATIO', 'FERRO', 'CRUST', 'LOOM', 'DANDELION', 'STREAM', 'SCRATCH', 'CHANGE', 'SHRINK', 'BLUR', 'GRADE', 'VERTEX', 'ORGAN', 'SONG'];
 const BOOKS = ['FRAME', 'SPACE', 'OPTICS', 'PICTURE'];
 // One entry per section, in page order. shift: where the subject sits, so the
 // words have room: [sideways on a wide screen, upwards on a tall one].
@@ -30,7 +30,7 @@ const canvas = $('#screen'), still = $('#still');
 const sections = WORLDS.map(w => document.getElementById(w.id));
 let title = cleanTitle(params.get('punch') ?? '') || 'COBOLVERSE';
 let seed = clamp(parseInt(params.get('seed'), 10) || 1959, 1, 9999);
-let held = calm.matches, stage = null, form = null, organ = null, current = 0, sources, books;
+let held = calm.matches, stage = null, form = null, organ = null, tune = null, current = 0, sources, books;
 
 /* ------------------------------------------------- the deck at the top */
 for (const [i, a] of $$('#deck a').entries()) {
@@ -194,11 +194,19 @@ $('#organ').addEventListener('click', async e => {
   b.textContent = organ.playing ? 'Stop the organ' : 'Play the organ'; b.setAttribute('aria-pressed', organ.playing);
 });
 
+// The tune: SONG.cob, the same worklet, its own score in the EDIT ME block.
+$('#tune').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  if (!tune) return;
+  try { if (tune.playing) tune.stop(); else await tune.start(); } catch { b.textContent = 'No sound here'; b.disabled = true; return; }
+  b.textContent = tune.playing ? 'Stop the tune' : 'Play the tune'; b.setAttribute('aria-pressed', tune.playing);
+});
+
 const readButton = $('#read'), panel = $('#form');
 function read(on, program) {
   if (!form) return;
   panel.hidden = !on; document.body.classList.toggle('reading', on);
-  readButton.setAttribute('aria-expanded', on); readButton.textContent = on ? 'Close the COBOL' : 'Read the COBOL';
+  readButton.setAttribute('aria-expanded', on); readButton.textContent = on ? 'Close the COBOL' : 'Edit the COBOL';
   if (on) { form.pinned = !!program; form.show(program ?? WORLDS[current].program); form.draw(); } else readButton.focus({ preventScroll: true });
 }
 readButton.addEventListener('click', () => read(panel.hidden));
@@ -273,6 +281,7 @@ async function begin() {
   [sources, books, keyTimes, tape] = await Promise.all([load(PROGRAMS, 'cob', 'cob'), load(BOOKS, 'cob/copy', 'cpy'), fetch('key/key.json').then(r => r.json()).catch(() => ({})), fetch('key/ledger.json').then(r => r.json()).catch(() => null)]);
   trace.hidden = !tape; replay(WORLDS.findIndex(w => w.steps), 0);
   organ = new Organ(sources.ORGAN); organ.mood = WORLDS[current].mood;
+  tune = new Organ(sources.SONG);
   let failed = null;
   try { stage = new Stage(canvas, { sources, books, title }); } catch (e) { if (!/^no-/.test(e.message)) throw e; failed = e; }
   form = new CodingForm(panel, {
@@ -282,6 +291,7 @@ async function begin() {
       scratch(true); document.getElementById(loom.id).scrollIntoView();
     },
     onEdit(name, src, fresh) {
+      if (name === 'SONG') return fresh ? tune.compile(src) : tune.replace(src);
       if (name === 'ORGAN') return fresh ? organ.compile(src) : organ.replace(src);
       if (fresh || !stage) return stage?.pending.get(name)?.out ?? stage?.programs.get(name)?.out ?? compile(src, { books, file: name });
       // These two are drawn from their own text, so they change even if it doesn't compile.

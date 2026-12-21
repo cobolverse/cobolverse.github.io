@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cobolverse: COBOL, all the way down to the pixels</title>
-<meta name="description" content="@@REPOS@@ open-source COBOL projects: COBOL compilers in COBOL, Rust and Python, a C compiler that emits COBOL and runs DOOM, and the fuzzers that make them all agree. Every pixel of this page is COBOL too.">
+<meta name="description" content="@@REPOS@@ open-source COBOL projects: COBOL compilers in COBOL, Rust and Python, a C compiler that emits COBOL and runs DOOM, and the fuzzers that make them all agree. Every pixel of this page is COBOL too — edit the programs and the page changes with them.">
 <meta name="theme-color" content="#1a1420">
 <link rel="canonical" href="https://cobolverse.github.io/">
 <meta property="og:title" content="Cobolverse: COBOL, all the way down to the pixels">
@@ -51,7 +51,7 @@
     <div class="words">
       <h1><span class="mark">Cobolverse</span> COBOL compilers written in COBOL, in Rust and in Python, a C compiler that emits COBOL, and the fuzzers that make them all agree.</h1>
       <p class="totals"><span>@@REPOS@@ projects</span> <span>@@COMMITS@@ commits</span> <span>@@GREEN@@ of @@REPOS@@ builds green</span></p>
-      <p>The cathedral is COBOL too. So is every world below it: each one is a COBOL program, compiled in your browser and run on your GPU, once for every pixel. The holes in the side windows are its own source code.</p>
+      <p>The cathedral is COBOL too. So is every world below it: each one is a COBOL program, compiled in your browser and run on your GPU, once for every pixel. The holes in the side windows are its own source code. And the source is yours: <strong>edit the COBOL and the running code changes with it</strong> — the pictures, the organ and the tune all answer to the file you are reading.</p>
       <form id="punch">
         <label for="name">Your name in the great window</label>
         <input id="name" maxlength="13" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COBOLVERSE">
@@ -212,7 +212,7 @@
 
       <div id="how">
         <h2>How this page works</h2>
-        <p>There isn’t a shader in the repository. There are sixteen COBOL programs and a compiler, <a href="https://github.com/cobolverse/cobgl">cobgl</a>, that runs here when the page loads. It reads fixed-format COBOL, COPY REPLACING included, and writes GLSL for the pictures and JavaScript for the organ.</p>
+        <p>There isn’t a shader in the repository. There are seventeen COBOL programs and a compiler, <a href="https://github.com/cobolverse/cobgl">cobgl</a>, that runs here when the page loads. It reads fixed-format COBOL, COPY REPLACING included, and writes GLSL for the pictures and JavaScript for the organ and the tune.</p>
         <table>
           <thead><tr><th scope="col">In the COBOL</th><th scope="col">On the GPU</th></tr></thead>
           <tbody>
@@ -223,7 +223,7 @@
           </tbody>
         </table>
         <p>The words around them are COBOL too. <a href="https://github.com/cobolverse/cobolverse.github.io/blob/main/src/cobolverse.cbl">cobolverse.cbl</a> writes this page every night from the GitHub API, with the deck, the terminal’s catalog and the picture at the top of <a href="https://github.com/cobolverse">github.com/cobolverse</a>.</p>
-        <p>Even the glow, the film curve and the punched-card change between worlds are COBOL. <button class="plain" type="button" data-read="CHANGE">Read the change</button> or <button class="plain" type="button" data-read="ORGAN">read the organ</button>.</p>
+        <p>Even the glow, the film curve and the punched-card change between worlds are COBOL. <button class="plain" type="button" data-read="CHANGE">Edit the change</button>, <button class="plain" type="button" data-read="ORGAN">edit the organ</button> or <button class="plain" type="button" data-read="SONG">edit the tune</button> — the page recompiles as you type.</p>
         <p class="count"><strong id="calls">0</strong> CALLs to COBOL since you opened this page.</p>
       </div>
 
@@ -258,8 +258,9 @@
 </main>
 
 <div id="tools" hidden>
-  <button id="read" class="key" type="button" aria-expanded="false" aria-controls="form">Read the COBOL</button>
+  <button id="read" class="key" type="button" aria-expanded="false" aria-controls="form">Edit the COBOL</button>
   <button id="organ" class="key" type="button" aria-pressed="false">Play the organ</button>
+  <button id="tune" class="key" type="button" aria-pressed="false">Play the tune</button>
   <button id="hold" class="key" type="button" aria-pressed="false">Hold it still</button>
 </div>
 <p id="notice" role="status" hidden></p>
@@ -289,6 +290,7 @@
           <option value="GRADE">GRADE, exposure and grain</option>
           <option value="VERTEX">VERTEX, the only triangle</option>
           <option value="ORGAN">ORGAN, what you hear</option>
+          <option value="SONG">SONG, the tune you can rewrite</option>
         </optgroup>
       </select>
     </label>
