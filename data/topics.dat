@@ -26,3 +26,4 @@ couple-relay|mcp,mcp-server,model-context-protocol,ai,gcobol,json-rpc
 cobweb|playground,webassembly,browser,punched-cards,ibm-029,retro
 gcobol-docker|gcobol,gcc,docker,devcontainer,almalinux,container
 cobolverse.github.io|github-pages,webgl,3270,mainframe,gnucobol
+cobjam|game-jam,browser-game,webgl,glsl,starter-kit,gnucobol
