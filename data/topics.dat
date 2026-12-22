@@ -32,3 +32,4 @@ cobdata|ebcdic,copybook,mainframe,parquet,kafka,avro,rust
 late-operator|game,mystery-game,text-adventure,3270,mainframe,webassembly,gnucobol,cobol2rust
 rustproof|rust,modernization,transpiler,fuzzing,differential-testing,claude,gnucobol
 corn|cli,developer-tools,testing,code-coverage,linter,debugger,github-actions,gnucobol
+cobsem|semantic-diff,diff,copybook,code-review,github-action,webassembly,rust,gnucobol
