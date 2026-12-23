@@ -29,3 +29,4 @@ cobolverse.github.io|github-pages,webgl,3270,mainframe,gnucobol
 cobjam|game-jam,browser-game,webgl,glsl,starter-kit,gnucobol
 cobmigrate|micro-focus,ibm,mainframe,migration,linter,rust
 cobdata|ebcdic,copybook,mainframe,parquet,kafka,avro,rust
+late-operator|game,mystery-game,text-adventure,3270,mainframe,webassembly,gnucobol,cobol2rust
