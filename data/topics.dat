@@ -33,3 +33,4 @@ late-operator|game,mystery-game,text-adventure,3270,mainframe,webassembly,gnucob
 rustproof|rust,modernization,transpiler,fuzzing,differential-testing,claude,gnucobol
 corn|cli,developer-tools,testing,code-coverage,linter,debugger,github-actions,gnucobol
 cobsem|semantic-diff,diff,copybook,code-review,github-action,webassembly,rust,gnucobol
+cobjcl|hp3000,mpe-ix,jcl,batch,job-control,github-action,webassembly,gnucobol
