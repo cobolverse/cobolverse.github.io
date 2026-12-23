@@ -104,6 +104,7 @@ vendor/cobgl/bin/cobgl.mjs --check -t js cob/ORGAN.cob        # and the organ
 tools/answer-key.sh [WORLD ...]         # re-render the key with GnuCOBOL (about 25 minutes for all of them)
 python3 tools/posters.py                # the stills (needs Playwright; CHROME=/path/to/chrome)
 make site && python3 tools/behaviour.py # does the page do what it says? (serves dist/)
+make site && python3 tools/keeping.py   # is what you write kept, and can you share it?
 git submodule update --remote vendor/cobgl   # move the compiler's pin to cobgl's main
 ```
 
@@ -111,7 +112,11 @@ If you change `NAVE.cob`, re-render `SEA` too: its boat is folded from one of th
 comment counts: the cloth is the text. `NAVE` is the only world with words in it (`COBOLVERSE`, `STOP RUN.`), so
 `tools/deck.mjs` punches the same title for the key.
 
-Links you can share: `?punch=ADA` puts a name in the great window, `?seed=42` picks a planet.
+Links you can share: `?punch=ADA` puts a name in the great window, `?seed=42` picks a planet, and "Copy link" in the
+editor makes `#cob=NAME.…`, which carries a whole program (`js/keep.js`). What you write is also kept in `localStorage`.
+
+Somebody sent feedback that got used? Add them to "Thank you" (`#thanks` in `site/index.html.in`). Names and links they
+gave for sharing only, never an email address.
 
 Its README and docs reach the manuals on the next build by themselves, as long as the repository is public.
 

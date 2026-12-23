@@ -1,5 +1,6 @@
 // The coding form: read the COBOL, change it, and watch the world change.
 import { CobolError } from '../vendor/cobgl/src/cobgl.js';
+import { load, save, toLink } from './keep.js';
 
 const VERBS = /^(?:MOVE|COMPUTE|ADD|SUBTRACT|MULTIPLY|DIVIDE|IF|ELSE|END-IF|EVALUATE|WHEN|OTHER|END-EVALUATE|PERFORM|END-PERFORM|VARYING|FROM|BY|UNTIL|TIMES|SET|TO|TRUE|INTO|INITIALIZE|CONTINUE|EXIT|PARAGRAPH|CYCLE|GOBACK|COPY|REPLACING|FUNCTION|AND|OR|NOT|USING)$/;
 const HEADS = /^(?:IDENTIFICATION|ENVIRONMENT|CONFIGURATION|DATA|PROCEDURE|WORKING-STORAGE|LOCAL-STORAGE|LINKAGE|DIVISION|SECTION|PROGRAM-ID|SOURCE-COMPUTER|OBJECT-COMPUTER)$/;
@@ -22,13 +23,20 @@ function ink(line, n) {
 export class CodingForm {
   constructor(root, { sources, onEdit, onPick }) {
     this.root = root; this.original = sources; this.text = { ...sources };
+    for (const name of Object.keys(sources)) this.text[name] = load(name) ?? sources[name];
+    this.ran = new Set();          // the programs whose text here has been compiled, not just remembered
+    this.linked = null;            // the program that came from a link, if one did
     const $ = s => root.querySelector(s);
     this.pick = $('select'); this.area = $('textarea'); this.ink = $('.ink'); this.sheet = $('.sheet'); this.note = $('.note');
-    this.back = $('.back'); this.shader = $('.shader'); this.glsl = $('.glsl');
+    this.back = $('.back'); this.copy = $('.copy'); this.shader = $('.shader'); this.glsl = $('.glsl');
     this.onEdit = onEdit;
-    this.area.addEventListener('input', () => { this.draw(); this.later(260); });
+    this.area.addEventListener('input', () => { this.keep(this.area.value); this.draw(); this.later(260); });
     this.pick.addEventListener('change', () => { this.pinned = true; this.show(this.pick.value); onPick?.(this.pick.value); });
-    this.back.addEventListener('click', () => { this.area.value = this.original[this.name]; this.draw(); this.send(); });
+    this.back.addEventListener('click', () => {
+      const own = this.linked === this.name ? load(this.name) : null;      // a link gives way to what you had
+      this.unlink(); this.area.value = own ?? this.original[this.name]; this.draw(); this.send();
+    });
+    this.copy.addEventListener('click', () => this.share());
     this.shader.addEventListener('click', () => this.flip(this.glsl.hidden));
     this.scrubbing();
   }
@@ -38,23 +46,55 @@ export class CodingForm {
     this.shader.setAttribute('aria-pressed', on);
     if (on) this.glsl.textContent = this.output ?? '';
   }
+  // Your text is kept in this browser as you type. A program from a link is kept
+  // in the page's address instead, so it never replaces one of yours.
+  keep(src) {
+    const name = this.name; this.text[name] = src;
+    if (this.linked === name) return true;
+    return save(name, src === this.original[name] ? null : src);
+  }
+  async address() {
+    const name = this.linked, src = this.text[name], url = await toLink(name, src);
+    if (this.linked === name && this.text[name] === src) history.replaceState(null, '', url);
+  }
+  unlink() {
+    if (this.linked !== this.name) return;
+    this.linked = null; history.replaceState(null, '', location.pathname + location.search);
+  }
+  open(name, source) {
+    if (this.linked && this.linked !== name) this.text[this.linked] = load(this.linked) ?? this.original[this.linked];
+    this.linked = name; this.text[name] = source; this.ran.delete(name);
+    if (this.name === name) this.name = null;      // so that show() shows it again
+  }
+  async share() {
+    const link = toLink(this.name, this.area.value);
+    try {
+      // Handing over the promise keeps Safari from forgetting that you clicked.
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': link.then(t => new Blob([t], { type: 'text/plain' })) })]);
+      this.say('Link copied. Whoever opens it gets this program, as it is now.');
+    } catch {
+      try { history.replaceState(null, '', await link); this.say('This browser wouldn’t copy it, so the link is in the address bar.'); }
+      catch { this.say('This browser can’t make the link.', true); }
+    }
+  }
   show(name) {
     if (this.name === name) return;
     clearTimeout(this.timer);
     this.name = name; this.pick.value = name;
     this.area.value = this.text[name]; this.badLine = 0;
     this.draw(); this.sheet.scrollTop = 0;
-    this.send(true);
+    this.send(this.ran.has(name) || this.text[name] === this.original[name]);
   }
   later(ms) { clearTimeout(this.timer); this.timer = setTimeout(() => this.send(), ms); }
   send(fresh) {
-    const src = this.area.value; this.text[this.name] = src;
-    this.back.disabled = src === this.original[this.name];
+    const src = this.area.value, kept = this.keep(src); this.ran.add(this.name);
+    if (this.linked === this.name) this.address().catch(() => {});
+    this.back.disabled = src === this.original[this.name] && this.linked !== this.name;
     try {
       const r = this.onEdit(this.name, src, fresh);
       this.output = r.code; if (!this.glsl.hidden) this.glsl.textContent = r.code;
       this.badLine = 0;
-      this.say(`${r.lines} lines, compiled in ${r.ms < 10 ? r.ms.toFixed(1) : Math.round(r.ms)} ms.`);
+      this.say(`${r.lines} lines, compiled in ${r.ms < 10 ? r.ms.toFixed(1) : Math.round(r.ms)} ms.${kept ? '' : ' This browser won’t save it, so copy the link if you want to keep it.'}`);
     } catch (e) {
       if (!(e instanceof CobolError)) throw e;
       const here = e.file === this.name;
