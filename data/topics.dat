@@ -31,3 +31,5 @@ cobmigrate|micro-focus,ibm,mainframe,migration,linter,rust
 cobdata|ebcdic,copybook,mainframe,parquet,kafka,avro,rust
 late-operator|game,mystery-game,text-adventure,3270,mainframe,webassembly,gnucobol,cobol2rust
 rustproof|rust,modernization,transpiler,fuzzing,differential-testing,claude,gnucobol
+corn|cli,developer-tools,testing,code-coverage,linter,debugger,github-actions,gnucobol
+cobol-mcp|mcp,mcp-server,model-context-protocol,claude,ai-agents,developer-tools,gnucobol,gcobol
