@@ -50,6 +50,7 @@
   <section id="cobolverse" class="world">
     <div class="words">
       <h1><span class="mark">Cobolverse</span> COBOL compilers written in COBOL, in Rust and in Python, a C compiler that emits COBOL, and the fuzzers that make them all agree.</h1>
+      <p class="ways"><a class="key" href="https://cobolverse.github.io/cobolc/#doom">Play DOOM</a> <a class="key" href="https://cobolverse.github.io/cobweb/">Write COBOL</a></p>
       <p class="totals"><span>@@REPOS@@ projects</span> <span>@@COMMITS@@ commits</span> <span>@@GREEN@@ of @@REPOS@@ builds green</span></p>
       <p>The cathedral is COBOL too. So is every world below it: each one is a COBOL program, compiled in your browser and run on your GPU, once for every pixel. The holes in the side windows are its own source code. And the source is yours: <strong>edit the COBOL and the running code changes with it</strong> — the pictures, the organ and the tune all answer to the file you are reading.</p>
       <form id="punch">
@@ -249,6 +250,14 @@
         <p id="verdict" aria-live="polite"></p>
       </div>
 
+      <div id="thanks">
+        <h2>Thank you</h2>
+        <p>To the people who tried things here and wrote in to say what would make them better.</p>
+        <ul>
+          <li><a href="https://x.com/adamdotenv">Adam</a>, who played DOOM, wrote a program and sent back five fixes. The Verify button that stays during a game, programs that are saved and can be shared, clearer errors in cobolc’s in-browser compiler, the two buttons at the top of this page and a DOOM page that fits a phone are all Adam’s ideas.</li>
+        </ul>
+      </div>
+
       <footer>
         <p>The words on this page, the deck and the numbers in it were written on @@DATE@@ at @@TIME@@ UTC by <a href="https://github.com/cobolverse/cobolverse.github.io/blob/main/src/cobolverse.cbl">cobolverse.cbl</a>, a COBOL program, from <a href="https://github.com/cobolverse/cobolverse.github.io/blob/main/data/projects.dat">one line per project</a> and the GitHub API. It runs every night at midnight UTC, when batch jobs run. <a href="https://github.com/cobolverse">Everything is on GitHub</a>, including <a href="https://github.com/cobolverse/cobolverse.github.io">this page</a>, and <a href="https://iladin.github.io/Awesome-COBOL/">Awesome COBOL</a> lists everyone else’s. Built with Claude.</p>
         <p class="stop"><code>STOP RUN.</code></p>
@@ -296,7 +305,7 @@
     </label>
     <button class="shut" type="button">Close</button>
   </div>
-  <p class="hint">Change anything and the world changes with it. Drag a number sideways to turn it like a dial.</p>
+  <p class="hint">Change anything and the world changes with it. Drag a number sideways to turn it like a dial. What you write is saved in this browser and comes back when you open the program here.</p>
   <div class="sheet">
     <div class="ruler" aria-hidden="true">1     78   12                                                          72</div>
     <div class="page">
@@ -307,6 +316,7 @@
   <pre class="glsl" tabindex="0" hidden></pre>
   <div class="foot">
     <p class="note" role="status"></p>
+    <button class="copy" type="button">Copy link</button>
     <button class="shader" type="button" aria-pressed="false">Show what it compiles to</button>
     <button class="back" type="button" disabled>Put it back</button>
   </div>

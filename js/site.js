@@ -4,6 +4,7 @@ import { Organ } from './organ.js';
 import { compile } from '../vendor/cobgl/src/cobgl.js';
 import { punch } from './keypunch.js';
 import { cleanTitle } from './punchtype.js';
+import { isLink, fromLink } from './keep.js';
 
 const PROGRAMS = ['NAVE', 'SERPENT', 'SEA', 'PATIO', 'FERRO', 'CRUST', 'LOOM', 'DANDELION', 'STREAM', 'SCRATCH', 'CHANGE', 'SHRINK', 'BLUR', 'GRADE', 'VERTEX', 'ORGAN', 'SONG'];
 const BOOKS = ['FRAME', 'SPACE', 'OPTICS', 'PICTURE'];
@@ -219,12 +220,28 @@ async function scratch(on) {
   scratchButton.textContent = on ? 'Back to the loom' : 'Write your own';
   if (on) read(true, 'SCRATCH'); else if (form.name === 'SCRATCH') read(false);
   if (!stage) return;
-  if (!stage.programs.has(name)) stage.build(name, form.text[name]);
-  while (stage && !stage.has(name) && !stage.programs.get(name).failed) await new Promise(r => setTimeout(r, 30));
+  // What you saved may not compile, or your GPU may refuse it. Then draw the one that does.
+  if (!stage.programs.has(name)) try { stage.build(name, form.text[name]); } catch { stage.build(name, sources[name]); }
+  const linking = async () => { while (stage && !stage.has(name) && !stage.programs.get(name).failed) await new Promise(r => setTimeout(r, 30)); };
+  await linking();
+  if (stage?.programs.get(name).failed) { stage.build(name, sources[name]); await linking(); }
   loom.program = name; dirty = true; showStill(current);
 }
 scratchButton.addEventListener('click', () => scratch(loom.program === 'LOOM'));
 $$('[data-read]').forEach(b => b.addEventListener('click', () => read(true, b.dataset.read)));
+
+// Somebody's program, from a link: go to where it draws, and open it.
+async function openLink() {
+  let it;
+  try { it = await fromLink(location.hash); } catch { it = {}; }
+  if (!Object.hasOwn(sources, it.name ?? '')) { tell('That link doesn’t have a whole program in it. Part of it may have been cut off.', 9000); return; }
+  form.open(it.name, it.source);
+  const at = it.name === 'SCRATCH' ? loom : WORLDS.find(w => w.program === it.name);
+  if (at) document.getElementById(at.id).scrollIntoView();
+  if (it.name === 'SCRATCH') scratch(true); else read(true, it.name);
+  tell('This program came from a link. Change it as you like: what you had saved is safe, and “Put it back” returns to it.', 9000);
+}
+addEventListener('hashchange', () => { if (!form) return; if (isLink(location.hash)) openLink(); else if (form.linked) form.address().catch(() => {}); });
 
 const share = (k, v, plain) => { const u = new URL(location); v === plain ? u.searchParams.delete(k) : u.searchParams.set(k, v); history.replaceState(null, '', u); };
 const nameInput = $('#name');
@@ -254,7 +271,8 @@ async function check(program) {
   const a = cpu.getImageData(0, 0, W, H).data;
   if (!stage) { out.textContent = 'This is GnuCOBOL’s picture. Yours needs WebGL 2, which this browser doesn’t have.'; return; }
   // Put the original programs back for a moment, or the comparison isn't fair.
-  const edited = form.text[program] !== sources[program] || (program === 'NAVE' || program === 'SEA') && form.text.NAVE !== sources.NAVE;
+  const changed = n => form.ran.has(n) && form.text[n] !== sources[n];
+  const edited = changed(program) || (program === 'NAVE' || program === 'SEA') && changed('NAVE');
   if (edited) { out.textContent = 'You have edited this program. Put it back first, or you’d be marking your own homework.'; return; }
   while (!stage.has(program)) { out.textContent = `Waiting for your GPU’s driver to finish with ${program}.`; if (!stage.programs.has(program)) stage.build(program, sources[program]); await new Promise(r => setTimeout(r, 60)); }
   const keep = stage.title; stage.setTitle('COBOLVERSE');
@@ -301,7 +319,8 @@ async function begin() {
     },
   });
   $('#tools').hidden = false;
-  if (failed) { giveUp('This browser has no WebGL 2, so these are stills. The COBOL is the same.'); return; }
+  const linked = isLink(location.hash);
+  if (failed) { if (linked) openLink(); giveUp('This browser has no WebGL 2, so these are stills. The COBOL is the same.'); return; }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); giveUp('The GPU went away. Reload the page to call it back.'); });
   stage.setDeck(sources.LOOM, 'LOOM');
   fit(); addEventListener('resize', fit);
@@ -311,5 +330,6 @@ async function begin() {
   setInterval(() => { if (stage) counter.textContent = stage.calls.toLocaleString('en-US'); }, 120);
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); check('NAVE'); } }, { rootMargin: '200px' });
   io.observe($('#answer'));
+  if (linked) openLink();
 }
 begin();
