@@ -72,7 +72,7 @@ WORKING-STORAGE SECTION.
 *> ---- projects ----------------------------------------------------------
 01  WS-PCOUNT               PIC 99 VALUE 0.
 01  WS-PROJECTS.
-    05  PRJ OCCURS 40 TIMES.
+    05  PRJ OCCURS 60 TIMES.
         10  P-REPO          PIC X(20).
         10  P-OWNER         PIC X(20).
         10  P-NAME          PIC X(8).
@@ -234,9 +234,9 @@ LOAD-PROJECTS.
     PERFORM READ-INPUT
     PERFORM UNTIL AT-EOF
         IF WS-IN-LEN > 0 AND IN-REC(1:1) NOT = "*"
-            IF WS-PCOUNT = 40
-                DISPLAY "cobolverse: more than 40 projects. A fine problem"
-                    " to have: raise OCCURS 40 in WS-PROJECTS." UPON SYSERR
+            IF WS-PCOUNT = 60
+                DISPLAY "cobolverse: more than 60 projects. A fine problem"
+                    " to have: raise OCCURS 60 in WS-PROJECTS." UPON SYSERR
                 MOVE 12 TO RETURN-CODE
                 STOP RUN
             END-IF

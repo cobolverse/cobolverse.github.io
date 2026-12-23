@@ -35,3 +35,5 @@ corn|cli,developer-tools,testing,code-coverage,linter,debugger,github-actions,gn
 cobol-mcp|mcp,mcp-server,model-context-protocol,claude,ai-agents,developer-tools,gnucobol,gcobol
 cobsem|semantic-diff,diff,copybook,code-review,github-action,webassembly,rust,gnucobol
 cobjcl|hp3000,mpe-ix,jcl,batch,job-control,github-action,webassembly,gnucobol
+cobexam|benchmark,llm,ai,evaluation,code-generation,gnucobol,cobol-modernization
+storage-section|music-video,creative-coding,webgl,glsl,shaders,generative-art,cobgl,gnucobol
