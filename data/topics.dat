@@ -38,3 +38,4 @@ cobjcl|hp3000,mpe-ix,jcl,batch,job-control,github-action,webassembly,gnucobol
 cobexam|benchmark,llm,ai,evaluation,code-generation,gnucobol,cobol-modernization
 storage-section|music-video,creative-coding,webgl,glsl,shaders,generative-art,cobgl,gnucobol
 cobsql|sql,embedded-sql,sqlite,postgresql,db2,preprocessor,webassembly,gnucobol
+cobtrace|path-tracing,montecarlo,cornell-box,webgl,glsl,shaders,rendering,cobgl
