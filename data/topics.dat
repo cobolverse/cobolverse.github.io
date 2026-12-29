@@ -2,6 +2,7 @@
 * repo | topics, comma-separated. Every repository also gets "cobol" and "cobolverse" first.
 cobolc|c-compiler,llvm,compiler,doom,sqlite,lua,gnucobol,esoteric
 ourobol|compiler,self-hosting,bootstrapping,diverse-double-compiling,gnucobol,gcobol,c
+cobasm|compiler,x86-64,assembly,gnucobol,linux
 ferrobol|compiler,rust,cranelift,bytecode,virtual-machine,windows,x86-64
 cobol2rust|transpiler,rust,python,compiler,gnucobol,source-to-source
 crustsmith|fuzzing,csmith,compiler-testing,random-program-generation,rust,gnucobol,gcobol,testing
