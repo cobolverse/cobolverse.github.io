@@ -41,3 +41,9 @@ storage-section|music-video,creative-coding,webgl,glsl,shaders,generative-art,co
 cobsql|sql,embedded-sql,sqlite,postgresql,db2,preprocessor,webassembly,gnucobol
 cobtrace|path-tracing,montecarlo,cornell-box,webgl,glsl,shaders,rendering,cobgl
 living-galaxy|space,galaxy,procedural-generation,simulation,creative-coding,webgl,glsl,cobgl,gnucobol
+cobfluid|navier-stokes,fluid-simulation,gpgpu,glsl,webgl,cfd
+coblife|cellular-automata,game-of-life,lenia,rule-110,gray-scott,generative-art
+cobplot|plotter,hpgl,tektronix,pen-plotter,svg,lissajous,generative-art
+cobqr|qrcode,reed-solomon,error-correction,glsl,shaders
+cobscope|oscilloscope,synth,lissajous,web-audio,glsl,crt
+cobfont|sdf,variable-fonts,vector-graphics,type-design,glsl
