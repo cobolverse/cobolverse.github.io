@@ -47,3 +47,7 @@ cobplot|plotter,hpgl,tektronix,pen-plotter,svg,lissajous,generative-art
 cobqr|qrcode,reed-solomon,error-correction,glsl,shaders
 cobscope|oscilloscope,synth,lissajous,web-audio,glsl,crt
 cobfont|sdf,variable-fonts,vector-graphics,type-design,glsl
+cobotel|gnucobol,observability,opentelemetry,opentelemetry-sdk
+cobinstrument|gnucobol,observability,opentelemetry,instrumentation
+cobcollect|gnucobol,observability,opentelemetry,opentelemetry-collector
+cobserve|gnucobol,observability,opentelemetry,postgresql
