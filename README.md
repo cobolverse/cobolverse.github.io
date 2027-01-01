@@ -126,3 +126,6 @@ F7 and F8 move. It takes the keys only while it is on screen.
 Type: [Jacquard 24](https://github.com/scfried/soft-type-jacquard), [Grenze](https://github.com/Omnibus-Type/Grenze),
 [IBM Plex Mono](https://github.com/IBM/plex) and [3270](https://github.com/rbanffy/3270font), all under the
 [SIL Open Font License](fonts/OFL.txt) (3270's is `fonts/3270-LICENSE.txt`).
+## One manifest for both catalogs
+
+Edit data/projects.dat here. The COBOL program emits the website and catalog.json. The organization profile consumes the published JSON each night. Run python3 tools/check_catalog.py after make site. CI also checks the public Pages inventory for omissions and retired entries. Keep short menu names unique. The two-digit loop counters allow 98 entries plus the terminating increment.
