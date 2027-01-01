@@ -45,6 +45,14 @@ jobs:
       - name: compile and run cobolverse.cbl
         run: make site
 
+      - name: verify manifest and report uncatalogued sites
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/check_catalog.py
+          gh api --paginate 'orgs/cobolverse/repos?type=public&per_page=100' --jq '.[] | {name,archived,has_pages}' | jq -s . > build/public.json
+          python3 tools/check_catalog.py build/public.json
+
       - name: install mdBook
         uses: taiki-e/install-action@v2
         with:
