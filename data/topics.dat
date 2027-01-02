@@ -52,3 +52,9 @@ cobotel|gnucobol,observability,opentelemetry,opentelemetry-sdk
 cobinstrument|gnucobol,observability,opentelemetry,instrumentation
 cobcollect|gnucobol,observability,opentelemetry,opentelemetry-collector
 cobserve|gnucobol,observability,opentelemetry,postgresql
+cobabi|abi,code-generation,rust,c
+cobdecimal|decimal,rust,packed-decimal
+cobflow|batch,orchestration
+cobrail|simulation,railway
+three-phase-commit|game,postgresql
+blog|blog
