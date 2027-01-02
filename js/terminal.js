@@ -302,7 +302,7 @@
       ["", "G"],
       ["  COMPILERS  cobolc (C to COBOL, in COBOL), ourobol (self-hosting),", "T"],
       ["             ferrobol (Rust), cobol2rust, cobgl (your GPU), cobolpp,", "T"],
-      ["             cobasm (straight to assembly)", "T"],
+      ["             cobasm (straight to assembly), cobqed (with a proof)", "T"],
       ["  FRONT END  cobfront, the parser the others share; cobls, the editor's", "T"],
       ["             language server; cobredef, cobprune: static checks", "T"],
       ["  RUNNING    cobcov (coverage), cobrewind (step backward), cutlass (tests)", "T"],

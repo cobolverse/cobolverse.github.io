@@ -3,6 +3,7 @@
 cobolc|c-compiler,llvm,compiler,doom,sqlite,lua,gnucobol,esoteric
 ourobol|compiler,self-hosting,bootstrapping,diverse-double-compiling,gnucobol,gcobol,c
 cobasm|compiler,x86-64,assembly,gnucobol,linux
+cobqed|compiler,x86-64,coq,formal-verification,ocaml
 ferrobol|compiler,rust,cranelift,bytecode,virtual-machine,windows,x86-64
 cobol2rust|transpiler,rust,python,compiler,gnucobol,source-to-source
 crustsmith|fuzzing,csmith,compiler-testing,random-program-generation,rust,gnucobol,gcobol,testing
@@ -51,3 +52,9 @@ cobotel|gnucobol,observability,opentelemetry,opentelemetry-sdk
 cobinstrument|gnucobol,observability,opentelemetry,instrumentation
 cobcollect|gnucobol,observability,opentelemetry,opentelemetry-collector
 cobserve|gnucobol,observability,opentelemetry,postgresql
+cobabi|abi,code-generation,rust,c
+cobdecimal|decimal,rust,packed-decimal
+cobflow|batch,orchestration
+cobrail|simulation,railway
+three-phase-commit|game,postgresql
+blog|blog
