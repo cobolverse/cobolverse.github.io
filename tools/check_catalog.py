@@ -24,8 +24,11 @@ if len(sys.argv) > 1:
         if r["has_pages"] and not r["archived"] and r["name"] != "cobolverse.github.io"
     } - listed
     retired = {r["name"] for r in repos if r["archived"]} & listed
-    if missing or retired:
-        sys.exit(
-            f"Update data/projects.dat. Missing {sorted(missing)}, archived {sorted(retired)}"
+    if retired:
+        sys.exit(f"Archived, take out of data/projects.dat: {sorted(retired)}")
+    # A new repository must not stop the home page, so this is only said.
+    if missing:
+        print(
+            f"::warning file=data/projects.dat::Not in the catalog yet: {', '.join(sorted(missing))}"
         )
 print(f"Validated {len(rows)} projects")

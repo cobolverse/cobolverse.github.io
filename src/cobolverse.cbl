@@ -70,9 +70,9 @@ WORKING-STORAGE SECTION.
 01  WS-FONT-LEN             PIC 9(5) COMP VALUE 0.
 
 *> ---- projects ----------------------------------------------------------
-01  WS-PCOUNT               PIC 99 VALUE 0.
+01  WS-PCOUNT               PIC 999 VALUE 0.
 01  WS-PROJECTS.
-    05  PRJ OCCURS 98 TIMES.
+    05  PRJ OCCURS 300 TIMES.
         10  P-REPO          PIC X(20).
         10  P-OWNER         PIC X(20).
         10  P-NAME          PIC X(8).
@@ -87,8 +87,8 @@ WORKING-STORAGE SECTION.
         10  P-KB            PIC 9(7).
         10  P-PAGES         PIC X.
         10  P-HAS-STATS     PIC X.
-01  WS-I                    PIC 99.
-01  WS-J                    PIC 99.
+01  WS-I                    PIC 999.
+01  WS-J                    PIC 999.
 01  WS-F-REPO               PIC X(40).
 01  WS-F-STARS              PIC X(10).
 01  WS-F-COMMITS            PIC X(10).
@@ -111,7 +111,7 @@ WORKING-STORAGE SECTION.
 01  WS-TOT-COMMITS          PIC 9(9) VALUE 0.
 01  WS-TOT-STARS            PIC 9(9) VALUE 0.
 01  WS-TOT-KB               PIC 9(9) VALUE 0.
-01  WS-TOT-GREEN            PIC 99 VALUE 0.
+01  WS-TOT-GREEN            PIC 999 VALUE 0.
 01  WS-NOW                  PIC X(21).
 01  WS-YEAR                 PIC 9(4).
 01  WS-AGE                  PIC 9(3).
@@ -234,9 +234,9 @@ LOAD-PROJECTS.
     PERFORM READ-INPUT
     PERFORM UNTIL AT-EOF
         IF WS-IN-LEN > 0 AND IN-REC(1:1) NOT = "*"
-            IF WS-PCOUNT = 98
-                DISPLAY "cobolverse: more than 98 projects. A fine problem"
-                    " to have: raise OCCURS 98 in WS-PROJECTS." UPON SYSERR
+            IF WS-PCOUNT = 300
+                DISPLAY "cobolverse: more than 300 projects. A fine problem"
+                    " to have: raise OCCURS 300 in WS-PROJECTS." UPON SYSERR
                 MOVE 12 TO RETURN-CODE
                 STOP RUN
             END-IF
@@ -363,7 +363,10 @@ SET-TOKENS.
     PERFORM ADD-TOKEN
     *> per project: Mnn, commits right-aligned in 7; Rnn, the CI run as a
     *> return code. A green run is 00, a red one 08, no run at all FL.
-    PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-PCOUNT
+    *> Only for the 12 that the banner shows: two each for all of them
+    *> don't fit in KV.
+    PERFORM VARYING WS-I FROM 1 BY 1
+            UNTIL WS-I > WS-PCOUNT OR WS-I > 12
         MOVE WS-I TO WS-NN
         MOVE SPACES TO WS-KN
         STRING "M" WS-NN DELIMITED BY SIZE INTO WS-KN
