@@ -128,4 +128,4 @@ Type: [Jacquard 24](https://github.com/scfried/soft-type-jacquard), [Grenze](htt
 [SIL Open Font License](fonts/OFL.txt) (3270's is `fonts/3270-LICENSE.txt`).
 ## One manifest for both catalogs
 
-Edit data/projects.dat here. The COBOL program emits the website and catalog.json. The organization profile consumes the published JSON each night. Run python3 tools/check_catalog.py after make site. CI also checks the public Pages inventory for omissions and retired entries. Keep short menu names unique. The two-digit loop counters allow 98 entries plus the terminating increment.
+Edit data/projects.dat here. The COBOL program emits the website and catalog.json. The organization profile consumes the published JSON each night. Run python3 tools/check_catalog.py after make site. CI also looks at the public Pages inventory: a project that is missing here is a warning, an archived one that is still here fails the build. Keep short menu names unique. The table holds 300 entries.
